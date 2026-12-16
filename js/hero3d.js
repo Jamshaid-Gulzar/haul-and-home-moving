@@ -1,7 +1,7 @@
 /* Haul & Home — 3D hero: pack, load, drive away, unload. Scroll sets window.heroState.p (0..1). */
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { mat, logoTex, makeTruck } from "./truck3d.js?v=2";
+import { mat, logoTex, makeTruck } from "./truck3d.js?v=3";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const hero = document.getElementById("hero");

@@ -10,16 +10,16 @@ export function logoTex() {
     const x = c.getContext("2d"); x.clearRect(0, 0, 1024, 446);
     x.fillStyle = "#FFC21A";
     [[30, 50], [104, 26]].forEach(([a, w]) => { x.beginPath(); x.moveTo(a + 130, 24); x.lineTo(a + 130 + w, 24); x.lineTo(a + w, 422); x.lineTo(a, 422); x.closePath(); x.fill(); });
-    x.fillStyle = "#12161B"; x.font = "900 148px Archivo, sans-serif";
+    x.fillStyle = "#12161B"; x.font = "800 168px \"Barlow Condensed\", sans-serif";
     try { x.fontStretch = "semi-expanded"; x.letterSpacing = "-2px"; } catch {}
     x.fillText("HAUL &", 320, 188); x.fillText("HOME", 320, 326);
     x.fillStyle = "#FFC21A"; x.fillRect(324, 350, 560, 18);
-    x.fillStyle = "#12161B"; x.font = "700 33px Figtree, sans-serif";
+    x.fillStyle = "#12161B"; x.font = "600 34px Barlow, sans-serif";
     try { x.fontStretch = "normal"; x.letterSpacing = "4px"; } catch {}
     x.fillText("MOVING CO. · DENVER · (720) 555-0186", 324, 410);
     tex.needsUpdate = true;
   };
-  draw(); document.fonts.load("900 148px Archivo").then(draw, () => {});
+  draw(); document.fonts.load("800 168px \"Barlow Condensed\"").then(draw, () => {});
   return tex;
 }
 export function slatTex() {

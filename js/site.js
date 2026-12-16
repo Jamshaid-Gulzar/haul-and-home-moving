@@ -426,44 +426,10 @@ const CREW = [
   ["Dev Patel", "CDL driver", "2016", "1.1M safe mi", "Long distance", "CDL-B · Driver", "HH-0198"],
   ["Jordan Kim", "Mover", "2021", "900+", "Furniture assembly", "Class M · Mover", "HH-0451"]
 ];
-$("#labels").className = "ids";
-$("#labels").innerHTML = CREW.map(([n, r, y, m, s, cl, id], i) => `<article class="idc" tabindex="0">
-  <div class="idc-in">
-    <div class="idc-top"><span class="idc-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FFC21A"/><path d="M9 20.5L20 11l11 9.5V31H9z" fill="#12161B"/><rect x="17" y="23" width="6" height="8" rx="1" fill="#FFC21A"/></svg>HAUL &amp; HOME</span><span class="idc-kind">CERTIFIED MOVER ID</span></div>
-    <div class="idc-body">
-      <div class="idc-ph"><img src="img/crew-${i + 1}.jpg?v=4" alt="${n}, ${r}" width="600" height="600" loading="lazy"><span class="idc-ghost"><img src="img/crew-${i + 1}.jpg?v=4" alt="" loading="lazy"></span></div>
-      <div class="idc-info">
-        <p class="idc-id">ID <b>${id}</b></p>
-        <h3>${n}</h3>
-        <p class="idc-role">${r}</p>
-        <dl>
-          <div><dt>Since</dt><dd>${y}</dd></div>
-          <div><dt>Moves</dt><dd>${m}</dd></div>
-          <div class="wide"><dt>Specialty</dt><dd>${s}</dd></div>
-          <div class="wide"><dt>Class</dt><dd>${cl}</dd></div>
-        </dl>
-      </div>
-      <span class="idc-chip" aria-hidden="true"></span>
-    </div>
-    <div class="idc-foot"><span class="idc-sig">${n.split(" ")[0]} ${n.split(" ")[1][0]}.</span><span class="idc-bc" aria-hidden="true"></span></div>
-    <span class="idc-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Background<br>checked</span>
-    <span class="idc-holo" aria-hidden="true"></span>
-  </div>
-</article>`).join("");
-// cards are dealt in, then the seals stamp on
-gsap.fromTo(".idc", { y: 90, rotateX: 25, opacity: 0, transformPerspective: 1200 }, { y: 0, rotateX: 0, opacity: 1, duration: 1, stagger: .12, ease: "power3.out",
-  scrollTrigger: { trigger: "#labels", start: "top 80%", once: true }, clearProps: "transform,opacity",
-  onComplete: () => gsap.fromTo(".idc-seal", { scale: 2.4, opacity: 0, rotate: 0 }, { scale: 1, opacity: 1, rotate: -10, duration: .45, stagger: .12, ease: "back.out(2)" }) });
-// hover: holographic shine follows the cursor, card tilts toward it
-if (matchMedia("(pointer:fine)").matches) $$(".idc").forEach(card => {
-  const inner = $(".idc-in", card);
-  card.addEventListener("pointermove", e => {
-    const r = card.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-    card.style.setProperty("--mx", nx * 100 + "%"); card.style.setProperty("--my", ny * 100 + "%");
-    gsap.to(inner, { rotationY: (nx - .5) * 16, rotationX: -(ny - .5) * 12, y: -8, transformPerspective: 1000, duration: .4, ease: "power2.out" });
-  });
-  card.addEventListener("pointerleave", () => gsap.to(inner, { rotationY: 0, rotationX: 0, y: 0, duration: .9, ease: "elastic.out(1,.5)" }));
-});
+// simple crew cards: photo, name, role and one line
+$("#labels").className = "ccs";
+$("#labels").innerHTML = CREW.map(([n, r, y, m, s], i) => `<article class="cc"><figure class="cc-ph"><img src="img/crew-${i + 1}.jpg?v=4" alt="${n}, ${r}" width="600" height="600" loading="lazy"></figure><div class="cc-info"><h3>${n}</h3><p class="cc-role">${r}</p><p class="cc-meta">Since ${y} · ${s}</p></div></article>`).join("");
+gsap.from(".cc", { y: 50, opacity: 0, duration: .9, stagger: .1, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: "#labels", start: "top 82%", once: true } });
 
 /* =========================================================
    7. FRAGILE — wrap, box, stamp
