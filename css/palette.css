@@ -1,0 +1,8 @@
+/* Colour variables. Defaults = the current graphite & yellow look (inner pages).
+   body.home switches the home page to its own palette. Loaded FIRST, before site.css. */
+:root{
+  --acc-rgb:255 194 26; --ink-rgb:18 22 27; --deep-rgb:10 12 15;
+  --acc-hi:#FFCB3D; --acc-tint:#FFF6DA; --acc-bg:#FFF4D8;
+  --ink-deep:#0F1215; --ink-2:#171C21; --ink-3:#1D242C;
+  --on-acc:#12161B;
+}

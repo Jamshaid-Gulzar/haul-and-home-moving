@@ -10,11 +10,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='20' rx='2' fill='%23D9B886'/%3E%3Cpath d='M3 9l4-6h18l4 6z' fill='%23C9A97A'/%3E%3Crect x='14' y='9' width='4' height='20' fill='%23FF6A1F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/palette.css?v=1">
 <link rel="stylesheet" href="css/site.css?v=39">
-<link rel="stylesheet" href="css/pages.css?v=31">
+<link rel="stylesheet" href="css/pages.css?v=33">
 </head>
-<body>
+<body class="home">
 <div class="pgx" id="pgx" aria-hidden="true"><b>HAUL <i>&amp;</i> HOME</b></div>
 
 <!-- ============ PRELOADER: our truck drives in, parks, gets its logo, drives off ============ -->
@@ -26,7 +27,7 @@
       <div class="lp-shadow"></div>
       <div class="lp-speed"><i></i><i></i><i></i><i></i></div>
       <div class="lp-body">
-        <img src="img/pl-truck.webp" alt="" width="1222" height="471">
+        <img src="img/pl-truck-b.webp" alt="" width="1222" height="471">
         <div class="lp-logo">
           <div class="lp-stripes"><i></i><i></i></div>
           <div class="lp-name"><span>H</span><span>A</span><span>U</span><span>L</span><span>&nbsp;</span><span class="amp">&amp;</span><span>&nbsp;</span><span>H</span><span>O</span><span>M</span><span>E</span></div>
@@ -96,11 +97,11 @@
       <defs><clipPath id="vanPanel"><rect x="812" y="366" width="630" height="184" rx="14"/></clipPath></defs>
       <g class="decal" style="mix-blend-mode:multiply">
         <g clip-path="url(#vanPanel)">
-          <path d="M812 550L896 366H922L838 550ZM860 550L944 366H962L878 550Z" fill="#FFC21A"/>
-          <text x="1200" y="444" fill="#12161B" style="font:800 50px 'Barlow Condensed',sans-serif;letter-spacing:0">HAUL &amp;</text>
-          <text x="1200" y="494" fill="#12161B" style="font:800 50px 'Barlow Condensed',sans-serif;letter-spacing:0">HOME</text>
-          <rect x="1201" y="507" width="232" height="7" fill="#FFC21A"/>
-          <text x="1201" y="534" fill="#12161B" style="font:600 14px Barlow,sans-serif;letter-spacing:3px">MOVING CO. · DENVER</text>
+          <path d="M812 550L896 366H922L838 550ZM860 550L944 366H962L878 550Z" fill="#D2452B"/>
+          <text x="1200" y="444" fill="#14233B" style="font:800 40px 'Libre Franklin',sans-serif;letter-spacing:-1px">HAUL &amp;</text>
+          <text x="1200" y="494" fill="#14233B" style="font:800 40px 'Libre Franklin',sans-serif;letter-spacing:-1px">HOME</text>
+          <rect x="1201" y="507" width="232" height="7" fill="#D2452B"/>
+          <text x="1201" y="534" fill="#14233B" style="font:600 13px 'Source Sans 3',sans-serif;letter-spacing:3px">MOVING CO. · DENVER</text>
         </g>
       </g></svg></div></div>
     <div class="hs-slide s2"><div class="kb"><img src="img/hero-2.jpg" alt="" width="1920" height="1280" decoding="async"></div></div>
@@ -120,13 +121,10 @@
         <p class="lead lv" aria-hidden="true">Same truck and same crew from door to door. Follow every mile on a live GPS link, with no warehouse stops on the way.</p>
         <p class="lead lv" aria-hidden="true">We carry each box to the right room, rebuild the beds and check the truck is empty. You pay only after the final walk-through.</p>
       </div>
-      <form class="zip" id="zipForm" autocomplete="off" novalidate>
-        <label><span>Moving from</span><input id="zFrom" inputmode="numeric" maxlength="5" placeholder="ZIP, e.g. 80205" aria-label="Moving from ZIP"></label>
-        <span class="zip-arrow" aria-hidden="true">→</span>
-        <label><span>Moving to</span><input id="zTo" inputmode="numeric" maxlength="5" placeholder="ZIP, e.g. 80302" aria-label="Moving to ZIP"></label>
-        <button class="btn btn-o" type="submit">See my price</button>
-        <p class="zip-err" id="zipErr" role="alert"></p>
-      </form>
+      <div class="hero-ctas">
+        <a href="#quote" data-go class="btn btn-o">See my price</a>
+        <a href="#book" data-go class="btn btn-ghost">Book a move</a>
+      </div>
       <ul class="trust">
         <li><b>4.9</b><span class="stars">★★★★★</span>1,240 reviews</li>
         <li><b>0</b>hidden fees, ever</li>
@@ -152,7 +150,7 @@
         <p class="sv-count"><b id="svN">01</b> / 06</p>
       </div>
       <div class="sv-truck" id="svTruck">
-        <img class="sv-truck-img" src="img/truck-side.webp" alt="Haul &amp; Home moving truck" width="1224" height="475">
+        <img class="sv-truck-img" src="img/truck-side-b.webp" alt="Haul &amp; Home moving truck" width="1224" height="475">
         <img class="sv-wheel rear" src="img/pl-wheel-rear.webp" alt="">
         <img class="sv-wheel front" src="img/pl-wheel-front.webp" alt="">
       </div>
@@ -218,52 +216,20 @@
 </section>
 
 <!-- ============ 3. MOVING DAY: a road trip, hour by hour ============ -->
-<section class="day2" id="day">
-  <div class="d2-pin">
-    <div class="d2-road" aria-hidden="true">
-      <div class="d2-grass l"></div><div class="d2-grass r"></div><div class="d2-asphalt" id="d2Asphalt"></div><div class="d2-lamps"></div>
-      <div class="d2-marks" id="d2Marks"></div>
-      <div class="d2-truck" id="d2Truck">
-        <img class="d2-truck-img" src="img/truck-top.webp" alt="" width="405" height="1200" onload="this.parentNode.classList.add('has-img')">
-        <svg class="d2-truck-svg" viewBox="0 0 120 300" aria-hidden="true">
-          <rect x="14" y="20" width="96" height="276" rx="12" fill="rgba(0,0,0,.28)" transform="translate(4 6)"/>
-          <rect x="10" y="84" width="100" height="208" rx="6" fill="#F4F3EF" stroke="#D5D2CA" stroke-width="2"/>
-          <g stroke="#E2DFD8" stroke-width="2"><path d="M14 118H106M14 152H106M14 186H106M14 220H106M14 254H106"/></g>
-          <path d="M18 236L48 236L102 120L102 150L62 236Z" fill="#FFC21A" opacity=".95"/>
-          <path d="M18 262L36 262L102 128L102 140Z" fill="#FFC21A" opacity=".95"/>
-          <text x="60" y="190" transform="rotate(-90 60 190)" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="25" fill="#12161B" letter-spacing="-.5">HAUL &amp; HOME</text>
-          <rect x="16" y="14" width="88" height="74" rx="16" fill="#F4F3EF" stroke="#D5D2CA" stroke-width="2"/>
-          <path d="M24 30Q60 14 96 30L92 50Q60 40 28 50Z" fill="#1A2733"/>
-          <path d="M34 32Q60 22 70 26L50 46Q40 46 30 48Z" fill="#fff" opacity=".25"/>
-          <rect x="4" y="44" width="10" height="16" rx="3" fill="#12161B"/><rect x="106" y="44" width="10" height="16" rx="3" fill="#12161B"/>
-          <rect x="24" y="12" width="14" height="5" rx="2" fill="#FFE9A8"/><rect x="82" y="12" width="14" height="5" rx="2" fill="#FFE9A8"/>
-          <rect x="30" y="64" width="60" height="10" rx="3" fill="#FFC21A"/>
-          <rect x="14" y="286" width="12" height="6" rx="2" fill="#E23B2E"/><rect x="94" y="286" width="12" height="6" rx="2" fill="#E23B2E"/>
-        </svg>
-      </div>
+<section class="day3" id="day">
+  <div class="wrap">
+    <div class="sec-head d3-head">
+      <p class="kick"><span class="dot"></span>Moving day</p>
+      <h2 class="h2 hx">One crew. One road. <em>No surprises.</em></h2>
+      <p class="sub">Here is how your day goes, from the first call to the last box.</p>
     </div>
-    <div class="d2-main">
-      <div class="d2-head">
-        <div>
-          <p class="kick"><span class="dot"></span>Moving day, start to finish</p>
-          <h2 class="h2 hx">One crew. <em>One road.</em> No surprises.</h2>
-        </div>
-        <div class="day-clock" aria-hidden="true">
-          <span class="day-time" id="dayTime">7:45<small>AM</small></span>
-          <span class="day-odo"><b id="dayOdo">000.0</b> mi</span>
-        </div>
-      </div>
-      <div class="d2-body">
-        <div class="d2-info">
-          <p class="d2-step"><b id="d2N">01</b><span>/ 04</span><i id="d2T">7:45 AM</i></p>
-          <h3 class="d2-title" id="d2Title">Your crew lead calls</h3>
-          <p class="d2-desc" id="d2Desc">Names, photos and the exact arrival time, the night before.</p>
-          <div class="d2-prog" id="d2Prog"></div>
-          <a href="#book" data-go class="btn btn-o">Book your moving day</a>
-        </div>
-        <div class="d2-stage" id="d2Stage"><div class="d2-floor"></div></div>
-      </div>
+    <div class="d3-road" id="d3Road" aria-hidden="true">
+      <div class="d3-lane"></div>
+      <span class="d3-stop" style="left:12.5%"></span><span class="d3-stop" style="left:37.5%"></span><span class="d3-stop" style="left:62.5%"></span><span class="d3-stop" style="left:87.5%"></span>
+      <img class="d3-truck" id="d3Truck" src="img/truck-side-sm-b.webp" alt="" width="612" height="237">
     </div>
+    <div class="d3-grid" id="d3Grid"></div>
+    <div class="d3-cta"><a href="#book" data-go class="btn btn-o">Book your moving day</a></div>
   </div>
 </section>
 
@@ -513,7 +479,7 @@
     </div>
     <div class="bkm-road" aria-hidden="true">
       <div class="bkm-truck" id="bkmTruck">
-        <img src="img/pl-truck.webp" alt="" width="1222" height="471">
+        <img src="img/pl-truck-b.webp" alt="" width="1222" height="471">
         <img class="bkm-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="bkm-wheel front" src="img/pl-wheel-front.webp" alt="">
         <span class="bkm-logo">HAUL <i>&amp;</i> HOME</span>
       </div>
@@ -524,7 +490,7 @@
 
 
 <footer class="ft2 ft3">
-  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
+  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck-b.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
   <div class="wrap">
     <div class="ft2-grid ft3-grid">
       <div class="ft3-lead">
@@ -557,7 +523,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/site.js?v=48"></script>
+<script src="js/site.js?v=49"></script>
 
 </body>
 </html>

@@ -84,7 +84,7 @@ def footer(page):
     logo_href = '#top" data-go="' if page == "home" else "index.html"
     svcs = "".join(f'<a href="{v["file"]}">{v["name"]}</a>' for v in SERVICES)
     return f'''<footer class="ft2 ft3">
-  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
+  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/{"pl-truck-b.webp" if page == "home" else "pl-truck.webp"}" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
   <div class="wrap">
     <div class="ft2-grid ft3-grid">
       <div class="ft3-lead">
@@ -123,7 +123,11 @@ def cut(s, start, end):
     a = s.index(start); b = s.index(end, a)
     return a, b
 booking = idx[idx.index("<!-- ============ BOOKING POPUP"):idx.index("<footer class=\"ft2")].rstrip() + "\n"
+booking = booking.replace("pl-truck-b.webp", "pl-truck.webp")  # home-only recoloured truck
 head_links = idx[idx.index("<link rel=\"icon\""):idx.index("<link rel=\"stylesheet\"")]
+# inner pages keep their own fonts (the home page has its own pair)
+INNER_FONTS = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap"
+head_links = re.sub(r'https://fonts\.googleapis\.com/css2\?[^"]*', INNER_FONTS, head_links)
 
 # ---- update index.html itself ----
 a, _ = cut(idx, "<!-- ============ HEADER", "<main")
@@ -159,7 +163,8 @@ for page, (title, desc) in PAGES.items():
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#12161B">
-{NAVMARK}{head_links}<link rel="stylesheet" href="css/site.css?v={CSSV}">
+{NAVMARK}{head_links}<link rel="stylesheet" href="css/palette.css?v=1">
+<link rel="stylesheet" href="css/site.css?v={CSSV}">
 <link rel="stylesheet" href="css/pages.css?v={PCV}">
 </head>
 <body class="inner" data-page="{"service" if page.startswith("svc-") else page}">

@@ -236,7 +236,7 @@ function setupHeroPin() {
 function heroKenBurns() { gsap.fromTo(".s1 .kb", { scale: 1.18 }, { scale: 1, duration: 2.6, ease: "power3.out" }); }
 
 /* hero ZIP form */
-$("#zipForm").addEventListener("submit", e => {
+$("#zipForm")?.addEventListener("submit", e => {   // (form removed from the hero; kept for reuse)
   e.preventDefault();
   const f = $("#zFrom").value.trim(), t = $("#zTo").value.trim(), err = $("#zipErr");
   if (!/^\d{5}$/.test(f) || !/^\d{5}$/.test(t)) { err.textContent = "Please enter two 5-digit ZIP codes."; gsap.fromTo("#zipForm", { x: -8 }, { x: 0, duration: .4, ease: "elastic.out(1,.3)" }); return; }
@@ -361,74 +361,23 @@ const STOPS = [
 const HRS = [7.75, 9, 12.25, 16];
 const fmtTime = h => { const H = Math.floor(h), M = Math.round((h - H) * 60) % 60, ap = H >= 12 ? "PM" : "AM"; return `${((H + 11) % 12) + 1}:${String(M).padStart(2, "0")}<small>${ap}</small>`; };
 function setupDay() {
-  const stage = $("#d2Stage"), marks = $("#d2Marks"), truck = $("#d2Truck"), asphalt = $("#d2Asphalt"), road = $(".d2-road");
+  // four step cards; a small truck drives along the road above them as the section scrolls by
+  const grid = $("#d3Grid"), road = $("#d3Road"), truck = $("#d3Truck");
+  if (!grid) return;
   const ALT = ["Crew lead in the cab calling ahead", "A box being taped and labelled", "The truck on the highway", "Keys handed over at the end"];
-  stage.insertAdjacentHTML("beforeend", STOPS.map(([t, h], i) => `<figure class="ph" data-i="${i}"><div class="ph-img"><img src="img/step-${STOPS[i][3]}.jpg" alt="${ALT[i]}" width="1000" height="750" loading="lazy"></div></figure>`).join(""));
-  marks.innerHTML = STOPS.map(([t], i) => `<div class="d2-mark" data-i="${i}"><i></i><b>${t}</b></div>`).join("");
-  $("#d2Prog").innerHTML = STOPS.map(() => "<i></i>").join("");
-  const cards = $$(".ph", stage), mk = $$(".d2-mark", marks), ticks = $$("#d2Prog i"), floor = $(".d2-floor", stage);
-  const tN = $("#d2N"), tT = $("#d2T"), tTitle = $("#d2Title"), tDesc = $("#d2Desc");
-  const N = STOPS.length;
-  const frontY = p => { const H = road.clientHeight; return H * (.9 - .8 * p); };
-  const place = () => mk.forEach((m, i) => { m.style.top = frontY(i / N + .02) + "px"; });
-  // a pile of photos: each step's photo lands on top, the last two stay visible underneath
-  const TILT = [-1.5, 1.2, -1, 1.4];
-  const pose = (k, i) => {
-    const d = i - k;
-    if (d < 0) return { x: 160, y: 260, rotate: 14, scale: 1.04, opacity: 0, filter: "brightness(1)" };
-    if (d > 1) return { x: -d * 16, y: d * 10, rotate: TILT[k], scale: .9, opacity: 0, filter: "brightness(.9)" };
-    return { x: -d * 22, y: d * 12, rotate: TILT[k] - d * 1.5, scale: 1 - d * .035, opacity: 1, filter: `brightness(${1 - d * .06})` };
-  };
-  cards.forEach((c, k) => gsap.set(c, { ...pose(k, 0), zIndex: k + 1 }));
-  const split = str => str.split(" ").map(w => `<span class="w"><span>${w}</span></span>`).join(" ");
-  let cur = 0;
-  function show(i) {
-    if (i === cur) return;
-    const dir = i > cur ? 1 : -1, old = cards[cur], nu = cards[i];
-    gsap.killTweensOf(cards); gsap.killTweensOf(floor);
-    cards.forEach((c, k) => {
-      if (k === i && dir > 0) {
-        // the new photo is dealt onto the pile: it swings in, overshoots a touch and settles
-        gsap.fromTo(c, { x: 180, y: 220, rotate: 16, scale: 1.08, opacity: 0, filter: "brightness(1)" },
-          { ...pose(k, i), duration: 1, ease: "expo.out" });
-      } else if (k === cur && dir < 0) {
-        // scrolling back lifts the top photo off the pile
-        gsap.to(c, { x: 200, y: -240, rotate: 12, opacity: 0, duration: .6, ease: "power3.in" });
-      } else {
-        gsap.to(c, { ...pose(k, i), duration: .7, ease: "power3.out" });
-      }
-    });
-    gsap.fromTo(floor, { scaleX: .85, opacity: .5 }, { scaleX: 1, opacity: 1, duration: .8, ease: "expo.out" });
-    // text: number, title words and description slide in
-    tN.textContent = String(i + 1).padStart(2, "0"); tT.textContent = STOPS[i][0];
-    tTitle.innerHTML = split(STOPS[i][1]); tDesc.textContent = STOPS[i][2];
-    gsap.fromTo($$(".w>span", tTitle), { yPercent: 110 * dir }, { yPercent: 0, duration: .7, stagger: .05, ease: "power4.out" });
-    gsap.fromTo([tDesc, tN], { y: 14 * dir, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .06, ease: "power3.out" });
-    cur = i;
-  }
-  const roadImg = new Image(); roadImg.onload = () => road.classList.add("photo"); roadImg.src = "img/road-top.jpg";
-  function progress(p) {
-    const i = Math.min(N - 1, Math.floor(p * N));
-    const th = truck.offsetHeight;
-    gsap.set(truck, { y: frontY(p) - 4 });
-    road.style.setProperty("--road", (p * 2600) + "px");
-    mk.forEach((m, k) => m.classList.toggle("on", k <= i));
-    ticks.forEach((t, k) => t.classList.toggle("on", k <= i));
-    show(i);
-    const f = p * N - i, h = HRS[i] + ((HRS[i + 1] ?? HRS[i] + .5) - HRS[i]) * Math.min(1, f);
-    $("#dayTime").innerHTML = fmtTime(h);
-    $("#dayOdo").textContent = (p * 18.9).toFixed(1).padStart(5, "0");
-  }
-  place(); progress(0);
+  grid.innerHTML = STOPS.map(([t, h, d, img], i) => `<article class="d3-step"><figure><img src="img/step-${img}.jpg" alt="${ALT[i]}" width="1000" height="750" loading="lazy"></figure><p class="d3-meta"><b>0${i + 1}</b><span>${t}</span></p><h3>${h}</h3><p class="d3-d">${d}</p></article>`).join("");
+  const stops = $$(".d3-stop", road), steps = $$(".d3-step", grid);
+  gsap.from(steps, { y: 40, opacity: 0, duration: .8, stagger: .12, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: grid, start: "top 85%", once: true } });
+  if (getComputedStyle(road).display === "none") return;
   ScrollTrigger.create({
-    trigger: "#day", start: "top top", end: () => "+=" + innerHeight * 2.6, pin: ".d2-pin", scrub: .5, anticipatePin: 1,
-    onUpdate: st => progress(st.progress), onRefresh: st => { place(); progress(st.progress); }
+    trigger: road, start: "top 85%", endTrigger: grid, end: "bottom 60%", scrub: .6,
+    onUpdate: st => {
+      const max = road.clientWidth - truck.offsetWidth, x = st.progress * max;
+      truck.style.transform = `translateX(${x}px)`;
+      const nose = x + truck.offsetWidth * .8;
+      stops.forEach((s, k) => { const on = nose >= s.offsetLeft; s.classList.toggle("on", on); steps[k]?.classList.toggle("on", on); });
+    }
   });
-  // the box tilts a little toward the cursor
-  if (matchMedia("(pointer:fine)").matches) {
-    stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); gsap.to(stage, { rotationY: ((e.clientX - r.left) / r.width - .5) * 12, rotationX: -((e.clientY - r.top) / r.height - .5) * 8, duration: .6, ease: "power2.out", transformPerspective: 1600 }); });
-    stage.addEventListener("pointerleave", () => gsap.to(stage, { rotationY: 0, rotationX: 0, duration: .9, ease: "elastic.out(1,.5)" }));
-  }
 }
 
 /* =========================================================
@@ -787,7 +736,7 @@ $$(".city").forEach((g, i) => {
 });
 
 function intro() {
-  const heroIn = () => { heroKenBurns(); gsap.from([".hero-kick", ".ll", ".zip", ".trust", ".hs-live", ".hs-steps li", ".hd"], { y: 30, opacity: 0, duration: 1, stagger: .07, ease: "power3.out", clearProps: "transform,opacity" }); };
+  const heroIn = () => { heroKenBurns(); gsap.from([".hero-kick", ".ll", ".hero-ctas", ".hs-steps li", ".hd"], { y: 30, opacity: 0, duration: 1, stagger: .07, ease: "power3.out", clearProps: "transform,opacity" }); };
   if (NOINTRO || RM) { document.documentElement.classList.add("no-intro"); $("#pl").remove(); if (!RM) heroKenBurns(); return; }
   lenis?.stop(); document.body.classList.add("locked");
   // truck drives in, parks (logo paints on), then leaves once the page has loaded
