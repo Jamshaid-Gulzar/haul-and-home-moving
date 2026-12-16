@@ -337,13 +337,39 @@ function calc() {
   lastPrice = lo;
   estimateText = `${S.name}, ${S.truck} truck, ${S.crew} movers · ${money(lo)} – ${money(hi)} (${mode === "local" ? "local" : $("#qtMiles").value + " mi"})${extras.length ? " + " + extras.join(", ") : ""}`;
 }
-$("#qtBook").addEventListener("click", e => {
+// pricing card books directly: name + email, then a confirmation (no popup)
+const qsBk = $("#qsBk"), qsDone = $("#qsBkDone"), qtBookBtn = $("#qtBook");
+const showBk = () => {
+  qsDone.hidden = true; qsBk.hidden = false; qtBookBtn.setAttribute("aria-expanded", "true"); qtBookBtn.hidden = true;
+  gsap.fromTo(qsBk, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: .5, ease: "power3.out", clearProps: "height" });
+  gsap.from(".qs-bk-row > *", { y: 14, opacity: 0, stagger: .06, duration: .45, ease: "power3.out", delay: .1, clearProps: "transform,opacity" });
+  setTimeout(() => $("#qbName").focus({ preventScroll: true }), 250);
+};
+qtBookBtn.addEventListener("click", showBk);
+qsBk.addEventListener("submit", e => {
   e.preventDefault();
-  const est = $("#bEst"); est.hidden = false; est.innerHTML = `YOUR ESTIMATE · <b>${estimateText}</b>`;
-  $("#bSize").value = QS[qsSize].book; $("#bSize").dispatchEvent(new Event("change"));
-  $$(".qs-extras input:checked").forEach(i => { const cb = $(`#bSvc input[value="${i.value}"]`); if (cb) cb.checked = true; });
-  openBooking(e);
+  const n = $("#qbName"), m = $("#qbEmail"), err = $("#qbErr");
+  [n, m].forEach(i => i.closest("label").classList.remove("bad"));
+  const bad = [];
+  if (!n.value.trim()) bad.push(n);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())) bad.push(m);
+  if (bad.length) {
+    bad.forEach(i => i.closest("label").classList.add("bad"));
+    err.textContent = bad.length === 2 ? "Please add your name and email." : bad[0] === n ? "Please add your name." : "Please check your email address.";
+    gsap.fromTo(qsBk, { x: -6 }, { x: 0, duration: .4, ease: "elastic.out(1, .3)" }); bad[0].focus(); return;
+  }
+  err.textContent = "";
+  const no = "HH-" + Math.floor(10000 + Math.random() * 89999);
+  $("#qbDName").textContent = n.value.trim().split(" ")[0];
+  $("#qbDText").textContent = ` ${$("#qtPrice").textContent} is locked for ${estimateText.split(" · ")[0]}. Booking no. ${no}. We've sent the details to ${m.value.trim()} and will call to pick your date.`;
+  gsap.to(qsBk, { height: 0, opacity: 0, duration: .35, ease: "power2.in", onComplete: () => {
+    qsBk.hidden = true; gsap.set(qsBk, { clearProps: "height,opacity" });
+    qsDone.hidden = false;
+    gsap.fromTo(qsDone, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: "power3.out" });
+    gsap.fromTo(".qs-bk-ic", { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .6, ease: "back.out(2.4)" });
+  } });
 });
+$("#qbAgain").addEventListener("click", showBk);
 calc();
 gsap.from(".qs-tile", { y: 24, opacity: 0, stagger: .05, duration: .6, ease: "power3.out", scrollTrigger: { trigger: ".qs-tiles", start: "top 85%", once: true } });
 gsap.from(".qs-card", { y: 50, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".qs-card", start: "top 88%", once: true } });

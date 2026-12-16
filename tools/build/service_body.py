@@ -75,7 +75,6 @@ for i, v in enumerate(SERVICES):
     </div>
     <div class="sec-ctas center" data-rv>
       <a class="btn btn-o" href="#book" data-svc="{v["preset"]}">Free Quote</a>
-      <a class="lnk light" href="index.html#day">See a full moving day <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -89,7 +88,6 @@ for i, v in enumerate(SERVICES):
       <p class="sub" data-rv>Something else on your mind? A real person answers, 7am to 8pm.</p>
       <div class="sec-ctas" data-rv>
         <a class="btn btn-dark" href="tel:+17205550186">Call Us</a>
-        <a class="lnk" href="index.html#faq">All FAQs <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="faq-list sfq-list" id="faqList">{faq}</div>
