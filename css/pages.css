@@ -890,3 +890,5 @@ body.home .rb-ic.b{background:linear-gradient(135deg,#2E6DB4,#1B4A82)}
 body.home .rb-ic{background:#fff!important;box-shadow:inset 0 0 0 1px #E3E7EE}
 body.home .rb-ic svg{width:17px;height:17px;fill:initial}
 body.home .rb-ic.bbb{background:#005A78!important;box-shadow:none;color:#fff;font:800 8.5px/1 var(--fd);letter-spacing:.02em;font-style:normal}
+body.home .rb-ic.bbb{background:#fff!important;box-shadow:inset 0 0 0 1px #E3E7EE}
+body.home .rb-ic.bbb svg{width:auto;height:19px}
