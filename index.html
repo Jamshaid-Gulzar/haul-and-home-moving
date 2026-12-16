@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/palette.css?v=1">
 <link rel="stylesheet" href="css/site.css?v=39">
-<link rel="stylesheet" href="css/pages.css?v=33">
+<link rel="stylesheet" href="css/pages.css?v=34">
 </head>
 <body class="home">
 <div class="pgx" id="pgx" aria-hidden="true"><b>HAUL <i>&amp;</i> HOME</b></div>
@@ -405,26 +405,17 @@
     <div class="bk-txt bkm-side">
       <p class="kick"><span class="dot"></span>Book your move</p>
       <h2 class="h2 big" id="bkmTitle">Let's get you <em>home.</em></h2>
-      <p class="sub">Fill in the label. A real person calls you back within 15 minutes, 7am to 8pm, every day.</p>
-      <ul class="bk-perks">
-        <li>Free cancellation up to 72 hours before</li>
-        <li>No deposit for local moves</li>
-        <li>Price locked once you confirm</li>
-      </ul>
+      <p class="sub">A few details and a real person calls you back within 15 minutes.</p>
       <p class="bk-call">Rather talk now? <a href="tel:+17205550186">(720) 555-0186</a></p>
     </div>
     <div class="lbl-wrap">
       <form class="lbl" id="lbl" novalidate>
-        <div class="lbl-top">
-          <div class="lbl-brand"><b>HAUL &amp; HOME</b><span>MOVING CO. · DENVER, CO</span></div>
-          <div class="lbl-pri">PRIORITY<br><b>MOVE</b></div>
+        <div class="lbl-row two">
+          <label><span>Moving from</span><input name="from" id="bFrom" required placeholder="1420 Elm St, 80205"></label>
+          <label><span>Moving to</span><input name="to" id="bTo" required placeholder="88 Aspen Ct, 80302"></label>
         </div>
         <div class="lbl-row two">
-          <label><span>FROM · address or ZIP</span><input name="from" id="bFrom" required placeholder="1420 Elm St, 80205"></label>
-          <label><span>TO · address or ZIP</span><input name="to" id="bTo" required placeholder="88 Aspen Ct, 80302"></label>
-        </div>
-        <div class="lbl-row two">
-          <label class="dp"><span>MOVE DATE</span><input type="hidden" name="date" id="bDate" required>
+          <label class="dp"><span>Move date</span><input type="hidden" name="date" id="bDate" required>
             <button type="button" class="dp-btn" id="dpBtn" aria-haspopup="dialog" aria-expanded="false"><b id="dpTxt">Pick a date</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
             <div class="dp-pop" id="dpPop" role="dialog" aria-label="Choose a moving date" hidden>
               <div class="dp-head"><button type="button" class="dp-nav" data-d="-1" aria-label="Previous month">‹</button><b id="dpMonth"></b><button type="button" class="dp-nav" data-d="1" aria-label="Next month">›</button></div>
@@ -432,7 +423,7 @@
               <div class="dp-grid" id="dpGrid"></div>
               <p class="dp-note"><i></i>Busy day (book early)</p>
             </div></label>
-          <label class="dd"><span>HOME SIZE</span>
+          <label class="dd"><span>Home size</span>
             <button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false"><b id="ddTxt">Choose…</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
             <ul class="dd-list" id="ddList" role="listbox" hidden></ul>
             <select name="size" id="bSize" required class="dd-native" tabindex="-1" aria-hidden="true">
@@ -443,22 +434,20 @@
           </label>
         </div>
         <div class="lbl-row">
-          <span class="lbl-k">EXTRAS</span>
+          <span class="lbl-k">Extras (optional)</span>
           <div class="lbl-chips" id="bSvc">
             <label><input type="checkbox" value="Packing"><span>Packing</span></label>
             <label><input type="checkbox" value="Storage"><span>Storage</span></label>
-            <label><input type="checkbox" value="Piano"><span>Piano</span></label>
-            <label><input type="checkbox" value="Assembly"><span>Furniture assembly</span></label>
+            <label><input type="checkbox" value="Assembly"><span>Assembly</span></label>
           </div>
         </div>
         <div class="lbl-row two">
-          <label><span>YOUR NAME</span><input name="name" id="bName" required autocomplete="name" placeholder="Jamie Rivera"></label>
-          <label><span>PHONE</span><input name="phone" id="bPhone" type="tel" required autocomplete="tel" placeholder="(720) 555-0100"></label>
+          <label><span>Your name</span><input name="name" id="bName" required autocomplete="name" placeholder="Jamie Rivera"></label>
+          <label><span>Phone</span><input name="phone" id="bPhone" type="tel" required autocomplete="tel" placeholder="(720) 555-0100"></label>
         </div>
         <div class="lbl-est" id="bEst" hidden></div>
         <div class="lbl-foot">
-          <div class="barcode" aria-hidden="true"></div>
-          <button class="btn btn-o" type="submit">Ship my request</button>
+          <button class="btn btn-o" type="submit">Send my request</button>
         </div>
         <p class="lbl-err" id="bErr" role="alert"></p>
         <!-- sealed state -->

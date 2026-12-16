@@ -774,3 +774,42 @@ body.home .sv-pin{grid-template-rows:28% 72%}
 body.home .sv-top{padding-top:84px}
 body.home .sv-truck{width:min(22vw,330px,calc((28svh - 140px) * 2.58))}
 @media (max-width:640px){body.home .sv-pin{grid-template-rows:26% 74%}body.home .sv-truck{width:min(54vw,calc((26svh - 120px) * 2.58))}}
+
+/* ===== HOME: booking popup, simple form (v30) ===== */
+body.home .bkm-panel{width:min(980px,100%)}
+body.home .bkm-side .h2{font-size:clamp(32px,3.2vw,46px)}
+body.home .lbl{border:0;box-shadow:none;background:transparent;border-radius:0;font-family:var(--fb);display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+body.home .lbl-row,body.home .lbl-row.two{display:contents;border:0}
+body.home .lbl-row label{padding:0;gap:6px;border:0!important;background:none}
+body.home .lbl-row label>span,body.home .lbl-k{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink);padding:0}
+body.home .lbl-row input:not([type=checkbox]),body.home .lbl .dd-btn,body.home .lbl .dp-btn{background:#fff;border:1.5px solid #D5DBE3;border-radius:10px;padding:11px 14px;font-size:16px;font-weight:500;transition:border-color .2s,box-shadow .2s}
+body.home .lbl-row input:not([type=checkbox]):focus,body.home .lbl .dd-btn:focus-visible,body.home .lbl .dp-btn:focus-visible,body.home .lbl .dd-btn[aria-expanded="true"],body.home .lbl .dp-btn[aria-expanded="true"]{border-color:var(--orange);box-shadow:0 0 0 3px rgb(var(--acc-rgb) / .15);outline:0}
+body.home .lbl-row label:focus-within{background:none}
+body.home .lbl-row .bad input,body.home .lbl-row .bad .dd-btn,body.home .lbl-row .bad .dp-btn{border-color:#C2361C;background:#FFF5F3}
+body.home .lbl .dd-btn svg,body.home .lbl .dp-btn svg{background:none;stroke:var(--muted);padding:0;width:18px;height:18px}
+body.home .lbl-k,body.home .lbl-chips{grid-column:1/-1}
+body.home .lbl-k{margin-bottom:-6px}
+body.home .lbl-chips{padding:0;gap:8px}
+body.home .lbl-chips span{border:1.5px solid #D5DBE3;background:#fff;font-size:14px;padding:7px 14px}
+body.home .lbl-chips label:hover span{border-color:var(--ink)}
+body.home .lbl-chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+body.home .lbl-est,body.home .lbl-foot,body.home .lbl-err{grid-column:1/-1}
+body.home .lbl-est{border:0;border-radius:10px}
+body.home .lbl-foot{padding:4px 0 0}
+body.home .lbl-foot .btn{width:100%;justify-content:center}
+body.home .lbl-err{padding:0}
+body.home .bkm-road{height:96px}
+body.home .bkm-truck{width:170px;bottom:26px}
+body.home .bkm-ready{left:240px;bottom:46px}
+@media (max-width:640px){
+  body.home .lbl{grid-template-columns:1fr}
+  body.home .bkm-truck{width:140px}
+  body.home .bkm-ready{left:170px}
+}
+body.home .lbl .lbl-chips label>span{padding:8px 16px;font-size:14px;font-weight:600;color:var(--ink);border-radius:999px}
+body.home .lbl .lbl-chips input:checked+span{color:#fff}
+body.home .lbl .dd-btn b,body.home .lbl .dp-btn b{font-weight:500}
+@media (max-width:640px){
+  body.home .lbl{grid-template-columns:1fr 1fr;gap:12px 10px}
+  body.home .lbl label:has(#bFrom),body.home .lbl label:has(#bTo){grid-column:1/-1}
+}
