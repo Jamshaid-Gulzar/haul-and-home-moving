@@ -959,3 +959,4 @@ body.home .bkm-x{color:#fff!important}body.home .bkm-x:hover{background:var(--g-
 @media (max-width:760px){.qs-bk-row{grid-template-columns:1fr}.qs-bk-row .btn{width:100%}.qs-bk-done{flex-wrap:wrap}}
 .qs-card .qs-bk-row .btn,.qs-card .qs-bk-row label{grid-area:auto!important;width:auto}
 @media (max-width:760px){.qs-bk-done{display:grid;grid-template-columns:46px 1fr;align-items:start}.qs-bk-done .qs-bk-again{grid-column:1/-1;justify-self:start}}
+@media (max-width:900px){body.home footer.ft2{padding-bottom:22px!important}body.home .ft3-bot{padding-bottom:0!important}}
