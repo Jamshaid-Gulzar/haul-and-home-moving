@@ -853,8 +853,8 @@ body.home{--g-brick:linear-gradient(135deg,#E8633F 0%,#D2452B 45%,#A8341F 100%);
 body.home .btn-o{background:var(--g-brick)!important;background-size:160% 160%!important;background-position:0% 50%!important;border-color:transparent!important;transition:background-position .5s ease,transform .3s,box-shadow .3s!important;box-shadow:0 10px 24px -12px rgb(210 69 43 / .7)}
 body.home .btn-o:hover{background-position:100% 50%!important;box-shadow:0 16px 30px -12px rgb(210 69 43 / .8)}
 /* gradient words in headings */
-body.home :is(.h1,.h2) em .w>span,body.home :is(.h1,.h2) em:not(:has(.w)){background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.04em;margin-right:-.04em}
-body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em .w>span,body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em:not(:has(.w)){background:var(--g-text-d);-webkit-background-clip:text;background-clip:text}
+body.home :is(.h1,.h2) em .w>span,body.home :is(.h1,.h2) em:not(:has(.w)){background:var(--g-text)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;padding-right:.04em;margin-right:-.04em}
+body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em .w>span,body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em:not(:has(.w)){background:var(--g-text-d)!important;-webkit-background-clip:text!important;background-clip:text!important}
 /* light sections: soft alternating gradients */
 body.home .svc2{background:linear-gradient(180deg,#F7F8FA 0%,#EAEFF6 100%)!important}
 body.home .day3{background:linear-gradient(180deg,#FFFFFF 0%,#F3F5F9 100%)!important}
@@ -929,3 +929,7 @@ body.home :is(.mega-ic,.sv-ic,.val-ic,.way-ic,.si-ck,.si-card-ic,.os-ic,.bxc-ic,
 body.home :is(.mega-i:hover .mega-ic,.sc:hover .sc-ic) svg{stroke:#fff!important}
 body.home .way-ic svg path[d^="M6.6"]{fill:#fff!important;stroke:none!important}
 body.home .nav .mega-foot a{color:var(--coral)!important}
+
+/* inner heroes: breathing room under the photo */
+body.inner .phx{padding-bottom:clamp(56px,6vw,96px)}
+body.home .bkm-x{color:#fff!important}body.home .bkm-x:hover{background:var(--g-brick)!important;color:#fff!important}

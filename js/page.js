@@ -258,7 +258,8 @@ function openBooking(e) {
   const r = bkPanel.getBoundingClientRect(), ox = x - r.left, oy = y - r.top;
   gsap.timeline()
     .fromTo(".bkm-bg", { opacity: 0 }, { opacity: 1, duration: .4, ease: "power2.out" })
-    .fromTo(bkPanel, { clipPath: `circle(0px at ${ox}px ${oy}px)` }, { clipPath: `circle(${Math.hypot(r.width, r.height) * 1.05}px at ${ox}px ${oy}px)`, duration: .8, ease: "power3.inOut" }, 0)
+    // radius must reach the farthest panel corner, even when the click was outside the panel
+    .fromTo(bkPanel, { clipPath: `circle(0px at ${ox}px ${oy}px)` }, { clipPath: `circle(${Math.max(Math.hypot(ox, oy), Math.hypot(r.width - ox, oy), Math.hypot(ox, r.height - oy), Math.hypot(r.width - ox, r.height - oy)) + 20}px at ${ox}px ${oy}px)`, duration: .8, ease: "power3.inOut", onComplete: () => { bkPanel.style.clipPath = "none"; } }, 0)
     .from(".bkm-side > *", { y: 26, opacity: 0, stagger: .06, duration: .6, ease: "power3.out", clearProps: "transform,opacity" }, .4)
     .from(".bkm-panel .lbl", { y: 60, rotate: 3, opacity: 0, duration: .8, ease: "back.out(1.4)", clearProps: "transform,opacity" }, .45)
     .from(bkTruck, { x: -260, duration: 1, ease: "power3.out" }, .5)
@@ -270,7 +271,7 @@ function closeBooking() {
   const r = bkPanel.getBoundingClientRect(), xb = $(".bkm-x", bkm).getBoundingClientRect();
   const ox = xb.left + xb.width / 2 - r.left, oy = xb.top + xb.height / 2 - r.top;
   gsap.timeline({ onComplete: () => { bkm.hidden = true; bkOpen = false; document.body.classList.remove("locked"); lenis?.start(); lastFocus?.focus?.({ preventScroll: true }); } })
-    .to(bkPanel, { clipPath: `circle(0px at ${ox}px ${oy}px)`, duration: .55, ease: "power3.in" })
+    .fromTo(bkPanel, { clipPath: `circle(${Math.max(Math.hypot(ox, oy), Math.hypot(r.width - ox, oy), Math.hypot(ox, r.height - oy), Math.hypot(r.width - ox, r.height - oy)) + 20}px at ${ox}px ${oy}px)` }, { clipPath: `circle(0px at ${ox}px ${oy}px)`, duration: .55, ease: "power3.in" })
     .to(".bkm-bg", { opacity: 0, duration: .3 }, "-=.2");
 }
 $$("[data-close]", bkm).forEach(el => el.addEventListener("click", closeBooking));
