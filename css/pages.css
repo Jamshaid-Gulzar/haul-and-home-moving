@@ -870,3 +870,19 @@ body.home .lp{background:var(--g-navy)}
 body.home .kick .dot,body.home .d3-stop.on,body.home .frg2 .f2-list li b::before{background:var(--g-brick)!important}
 body.home .lbl-chips input:checked+span{background:var(--g-navy)!important}
 body.home .bk-call a{border-image:var(--g-text) 1}
+
+/* ===== HOME: Protection slider is drag-only (v7) ===== */
+body.home .frg2 .f2-compare{cursor:ew-resize;touch-action:pan-y}
+body.home .frg2 .f2-handle{width:3px;margin-left:-1.5px;background:#fff;cursor:ew-resize}
+body.home .frg2 .f2-handle i{display:grid!important;width:48px;height:48px;margin:-24px 0 0 -24px;background:#fff;box-shadow:0 10px 24px -6px rgb(20 35 59 / .5);animation:none!important;transition:transform .3s}
+body.home .frg2 .f2-handle i svg{width:22px;height:22px;stroke:var(--orange);stroke-width:2.6}
+body.home .frg2 .f2-compare:hover .f2-handle i,body.home .frg2 .f2-compare.drag .f2-handle i{transform:scale(1.1)}
+body.home .frg2 .f2-handle:focus-visible i{outline:3px solid var(--orange);outline-offset:3px}
+/* review source chips: icons */
+body.home .rv-badges span{padding:6px 15px 6px 6px;transition:transform .3s,box-shadow .3s}
+body.home .rv-badges span:hover{transform:translateY(-3px);box-shadow:0 14px 24px -14px rgb(20 35 59 / .45)}
+body.home .rb-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none}
+body.home .rb-ic svg{width:16px;height:16px;fill:#fff}
+body.home .rb-ic.g{background:linear-gradient(135deg,#FBBC05,#F29900)}
+body.home .rb-ic.y{background:linear-gradient(135deg,#E8433A,#B8231B)}
+body.home .rb-ic.b{background:linear-gradient(135deg,#2E6DB4,#1B4A82)}

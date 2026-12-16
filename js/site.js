@@ -411,13 +411,18 @@ function setupFragile() {
     const done = (100 - st.pos) / 100;   // 0 = all "before", 1 = all packed
     items.forEach((li, k) => li.classList.toggle("on", done > (k + .5) / items.length * .92));
   };
-  setPos(100);
-  // scrolling wipes the photo from "before" to "packed"; the section holds still while it happens
-  // phones: no pin (the text is taller than the screen); the photo wipes while it scrolls through view
-  // no pin: the photo wipes from "before" to "packed" while it scrolls through view
-  const wipeST = { trigger: cmp, start: "top 75%", end: "bottom 40%", scrub: .6 };
-  gsap.timeline({ scrollTrigger: wipeST })
-    .to(st, { pos: 0, ease: "none", duration: 1, onUpdate: () => setPos(st.pos) });
+  setPos(50);
+  // the visitor drags (or clicks / uses arrow keys) to compare; scrolling does not move it
+  const fromX = x => { const r = cmp.getBoundingClientRect(); return (x - r.left) / r.width * 100; };
+  let drag = false;
+  cmp.addEventListener("pointerdown", e => { drag = true; try { cmp.setPointerCapture(e.pointerId); } catch (_) {} cmp.classList.add("drag"); gsap.to(st, { pos: fromX(e.clientX), duration: .35, ease: "power3.out", onUpdate: () => setPos(st.pos) }); });
+  cmp.addEventListener("pointermove", e => { if (drag) { gsap.killTweensOf(st); setPos(fromX(e.clientX)); } });
+  const stop = () => { drag = false; cmp.classList.remove("drag"); };
+  cmp.addEventListener("pointerup", stop); cmp.addEventListener("pointercancel", stop);
+  handle.addEventListener("keydown", e => {
+    const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key];
+    if (d !== undefined) { e.preventDefault(); setPos(st.pos + d); }
+  });
   gsap.from(cmp, { clipPath: "inset(10% 10% 10% 10% round 24px)", opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: cmp, start: "top 80%", once: true } });
   gsap.from(".f2-list li", { x: -30, opacity: 0, stagger: .1, duration: .7, ease: "power3.out", scrollTrigger: { trigger: ".f2-list", start: "top 85%", once: true } });
   // guarantee numbers count up
