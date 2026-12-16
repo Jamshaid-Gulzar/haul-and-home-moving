@@ -846,3 +846,27 @@ body.home .frg2 .h2 em{white-space:nowrap}
   body.home .frg2 .f2-list{order:5}body.home .frg2 .f2-cta{order:6}
 }
 body.home .frg2 .sub{max-width:380px}
+
+/* ===== HOME: gradient colour scheme (v6) ===== */
+body.home{--g-brick:linear-gradient(135deg,#E8633F 0%,#D2452B 45%,#A8341F 100%);--g-navy:linear-gradient(140deg,#243C63 0%,#14233B 55%,#0B1526 100%);--g-text:linear-gradient(100deg,#D2452B 0%,#EE7A3F 100%);--g-text-d:linear-gradient(100deg,#F2806A 0%,#F7B267 100%)}
+/* buttons */
+body.home .btn-o{background:var(--g-brick)!important;background-size:160% 160%!important;background-position:0% 50%!important;border-color:transparent!important;transition:background-position .5s ease,transform .3s,box-shadow .3s!important;box-shadow:0 10px 24px -12px rgb(210 69 43 / .7)}
+body.home .btn-o:hover{background-position:100% 50%!important;box-shadow:0 16px 30px -12px rgb(210 69 43 / .8)}
+/* gradient words in headings */
+body.home :is(.h1,.h2) em .w>span,body.home :is(.h1,.h2) em:not(:has(.w)){background:var(--g-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.04em;margin-right:-.04em}
+body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em .w>span,body.home :is(.hero .h1,.sv-intro .h2,.qs-card .h2) em:not(:has(.w)){background:var(--g-text-d);-webkit-background-clip:text;background-clip:text}
+/* light sections: soft alternating gradients */
+body.home .svc2{background:linear-gradient(180deg,#F7F8FA 0%,#EAEFF6 100%)!important}
+body.home .day3{background:linear-gradient(180deg,#FFFFFF 0%,#F3F5F9 100%)!important}
+body.home .frg2{background:linear-gradient(135deg,#E9EEF6 0%,#F4F1F0 60%,#FBE9E3 100%)!important}
+body.home .crew{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6FA 100%)!important}
+body.home .rv{background:linear-gradient(160deg,#F4F6FA 0%,#FFFFFF 50%,#F9ECE7 100%)!important}
+body.home .qt2{background:linear-gradient(180deg,#EEF2F7 0%,#E3E9F2 100%)!important}
+body.home .faq{background:linear-gradient(180deg,#FFFFFF 0%,#F2F4F8 100%)!important}
+/* navy surfaces */
+body.home .qs-card,body.home .ft3,body.home .d3-lane,body.home .bkm-x,body.home .done{background:var(--g-navy)!important}
+body.home .lp{background:var(--g-navy)}
+/* small accents */
+body.home .kick .dot,body.home .d3-stop.on,body.home .frg2 .f2-list li b::before{background:var(--g-brick)!important}
+body.home .lbl-chips input:checked+span{background:var(--g-navy)!important}
+body.home .bk-call a{border-image:var(--g-text) 1}
