@@ -21,8 +21,8 @@ for i, v in enumerate(SERVICES):
       <h1 class="h1 hx">{v["h1"]}</h1>
       <p class="lead" data-in>{v["lead"]}</p>
       <div class="phx-ctas" data-in>
-        <a class="btn btn-o" href="#book" data-svc="{v["preset"]}">Book {v["name"].lower()}</a>
-        <a class="btn btn-ghost" href="index.html#quote">Get my price in 60s</a>
+        <a class="btn btn-o" href="#book" data-svc="{v["preset"]}">Free Quote</a>
+        <a class="btn btn-ghost" href="tel:+17205550186">Call Us</a>
       </div>
     </div>
     <figure class="phx-fig px" data-in>
@@ -53,7 +53,7 @@ for i, v in enumerate(SERVICES):
       <small>{v["name"]}</small>
       <p class="si-card-p"><b>{v["price"]}</b><span>{v["per"]}</span></p>
       <ul><li>Fixed price before we arrive</li><li>Free cancellation up to 72h</li><li>Full-value protection</li></ul>
-      <a class="btn btn-o btn-big" href="#book" data-svc="{v["preset"]}">Book this move</a>
+      <a class="btn btn-o btn-big" href="#book" data-svc="{v["preset"]}">Free Quote</a>
       <a class="si-call" href="tel:+17205550186">or call (720) 555-0186</a>
     </aside>
   </div>
@@ -74,7 +74,7 @@ for i, v in enumerate(SERVICES):
       {steps}
     </div>
     <div class="sec-ctas center" data-rv>
-      <a class="btn btn-o" href="#book" data-svc="{v["preset"]}">Pick my date</a>
+      <a class="btn btn-o" href="#book" data-svc="{v["preset"]}">Free Quote</a>
       <a class="lnk light" href="index.html#day">See a full moving day <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -88,7 +88,7 @@ for i, v in enumerate(SERVICES):
       <h2 class="h2 hx">Asked <em>every week.</em></h2>
       <p class="sub" data-rv>Something else on your mind? A real person answers, 7am to 8pm.</p>
       <div class="sec-ctas" data-rv>
-        <a class="btn btn-dark" href="contact.html">Ask us anything</a>
+        <a class="btn btn-dark" href="tel:+17205550186">Call Us</a>
         <a class="lnk" href="index.html#faq">All FAQs <span aria-hidden="true">→</span></a>
       </div>
     </div>

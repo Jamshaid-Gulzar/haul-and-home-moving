@@ -448,7 +448,7 @@ const REV = [
 // reviews ride on a convoy of our trucks that never stops (hover to pause and read)
 const rvTrack = $("#rvTrack");
 const truckHTML = ([n, route, items, date, txt]) => `<article class="rvt">
-  <div class="rvt-body"><img src="img/pl-truck.webp" alt="" width="1222" height="471">
+  <div class="rvt-body"><img src="img/pl-truck-b.webp" alt="" width="1222" height="471">
     <div class="rvt-box"><span class="rvt-stripes" aria-hidden="true"><i></i><i></i></span>
       <div class="rvt-txt"><p class="rvt-stars" aria-label="5 out of 5 stars">★★★★★ <small>5.0</small></p><q>${txt}</q>
         <p class="rvt-by"><b>${n}</b><span>${route} · ${date}</span></p></div></div></div>
@@ -462,7 +462,7 @@ gsap.from("#rvRoad", { opacity: 0, y: 40, duration: 1, ease: "power3.out", scrol
    ========================================================= */
 const fqs = $$(".fq");
 // each answer gets a little road: when a question opens, our truck drives across and the answer appears behind it
-fqs.forEach(d => { const a = $(".fq-a", d); a.insertAdjacentHTML("afterbegin", '<div class="fq-road" aria-hidden="true"><img class="fq-truck" src="img/truck-side-sm.webp" alt=""></div>'); });
+fqs.forEach(d => { const a = $(".fq-a", d); a.insertAdjacentHTML("afterbegin", '<div class="fq-road" aria-hidden="true"><img class="fq-truck" src="img/truck-side-sm-b.webp" alt=""></div>'); });
 function fqToggle(d, open) {
   const a = $(".fq-a", d), p = $("p", a), truck = $(".fq-truck", a), road = $(".fq-road", a);
   gsap.killTweensOf([a, p, truck]);

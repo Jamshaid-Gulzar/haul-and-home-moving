@@ -892,3 +892,13 @@ body.home .rb-ic svg{width:17px;height:17px;fill:initial}
 body.home .rb-ic.bbb{background:#005A78!important;box-shadow:none;color:#fff;font:800 8.5px/1 var(--fd);letter-spacing:.02em;font-style:normal}
 body.home .rb-ic.bbb{background:#fff!important;box-shadow:inset 0 0 0 1px #E3E7EE}
 body.home .rb-ic.bbb svg{width:auto;height:19px}
+
+/* ===== INNER PAGES on the home theme: keep them simple ===== */
+body.inner .phx-word{display:none!important}
+/* soft shadows instead of hard offset ones, thin borders instead of thick ink */
+body.inner :is(.ab-badge,.ab-note,.ab-join,.cf-card,.si-card){box-shadow:0 24px 50px -28px rgb(20 35 59 / .45)!important;translate:none}
+body.inner :is(.ab-note,.cf-card){border:1px solid #DCE2EA!important}
+body.inner :is(.ab-note,.ab-join):hover{box-shadow:0 30px 60px -28px rgb(20 35 59 / .5)!important;translate:0 -3px}
+body.inner .si-card{background:var(--g-navy)!important}
+body.home :is(.dd-list,.dp-pop){border:1px solid #DCE2EA;box-shadow:0 20px 40px -20px rgb(20 35 59 / .35)}
+@media (max-width:640px){body.inner .cf-card{margin-right:0}}

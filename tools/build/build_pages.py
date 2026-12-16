@@ -60,7 +60,7 @@ def header(page):
     </nav>
     <div class="hd-r">
       <a class="hd-tel" href="tel:+17205550186">{PHONE_SVG}<span><small>Call 7am–8pm</small>(720) 555-0186</span></a>
-      <a class="btn btn-o" href="#book" data-go>Free quote</a>
+      <a class="btn btn-o" href="#book" data-go>Free Quote</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -68,8 +68,8 @@ def header(page):
 
 <div class="mnav" id="mnav" aria-hidden="true">
   {mnav}
-  <a href="#book" data-go class="btn btn-o">Book a move</a>
-  <a href="tel:+17205550186" class="mnav-tel">Call (720) 555-0186</a>
+  <a href="#book" data-go class="btn btn-o">Free Quote</a>
+  <a href="tel:+17205550186" class="mnav-tel">Call Us</a>
 </div>
 '''
 
@@ -77,22 +77,21 @@ def footer(page):
     top = '#top" data-go="'
     svc = lambda a: next(v['file'] for v in SERVICES if v['slug'] == a)
     team = '#team' if page == "about" else 'about.html#team'
-    mbar = ('<a href="#quote" data-go class="btn btn-o">Get my price</a>' if page == "home"
-            else '<a href="#book" class="btn btn-o">Book a move</a>')
+    mbar = '<a href="#book" data-go class="btn btn-o">Free Quote</a>'
     home_a = '<a href="#top" data-go="">Home</a>' if page == "home" else '<a href="index.html">Home</a>'
     contact_a = '<a href="#write">Contact</a>' if page == "contact" else '<a href="contact.html">Contact</a>'
     logo_href = '#top" data-go="' if page == "home" else "index.html"
     svcs = "".join(f'<a href="{v["file"]}">{v["name"]}</a>' for v in SERVICES)
     return f'''<footer class="ft2 ft3">
-  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/{"pl-truck-b.webp" if page == "home" else "pl-truck.webp"}" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
+  <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck-b.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
   <div class="wrap">
     <div class="ft2-grid ft3-grid">
       <div class="ft3-lead">
         <a href="{logo_href}" class="logo">{LOGO_SVG}<span><b>Haul &amp; Home</b><i>Moving Co. · Denver</i></span></a>
         <h3>Moving soon? <span>Let's get you home.</span></h3>
         <div class="ft3-btns">
-          <a href="#book" data-go class="btn btn-o">Book my move</a>
-          <a href="tel:+17205550186" class="ft3-tel">{PHONE_SVG}(720) 555-0186</a>
+          <a href="#book" data-go class="btn btn-o">Free Quote</a>
+          <a href="tel:+17205550186" class="btn btn-ghost">Call Us</a>
         </div>
         <p class="ft3-info"><span class="ft2-open"><i></i>Open daily 7am–8pm</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">3300 Brighton Blvd, Denver</a><a href="mailto:hello@haulandhome.com">hello@haulandhome.com</a></p>
       </div>
@@ -109,7 +108,7 @@ def footer(page):
 </footer>
 
 <div class="mbar" id="mbar">
-  <a href="tel:+17205550186" class="btn btn-line">Call</a>
+  <a href="tel:+17205550186" class="btn btn-line">Call Us</a>
   {mbar}
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -123,11 +122,10 @@ def cut(s, start, end):
     a = s.index(start); b = s.index(end, a)
     return a, b
 booking = idx[idx.index("<!-- ============ BOOKING POPUP"):idx.index("<footer class=\"ft2")].rstrip() + "\n"
-booking = booking.replace("pl-truck-b.webp", "pl-truck.webp")  # home-only recoloured truck
 head_links = idx[idx.index("<link rel=\"icon\""):idx.index("<link rel=\"stylesheet\"")]
 # inner pages keep their own fonts (the home page has its own pair)
 INNER_FONTS = "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap"
-head_links = re.sub(r'https://fonts\.googleapis\.com/css2\?[^"]*', INNER_FONTS, head_links)
+# inner pages now share the home fonts (Libre Franklin + Source Sans 3)
 
 # ---- update index.html itself ----
 a, _ = cut(idx, "<!-- ============ HEADER", "<main")
@@ -167,7 +165,7 @@ for page, (title, desc) in PAGES.items():
 <link rel="stylesheet" href="css/site.css?v={CSSV}">
 <link rel="stylesheet" href="css/pages.css?v={PCV}">
 </head>
-<body class="inner" data-page="{"service" if page.startswith("svc-") else page}">
+<body class="inner home" data-page="{"service" if page.startswith("svc-") else page}">
 {PGX}
 {header(page)}
 {body}

@@ -386,7 +386,7 @@ if (PAGE === "service") {
   // FAQ: the same truck reveal as the home page
   const fqs = $$(".fq");
   // each answer gets a little road: when a question opens, our truck drives across and the answer appears behind it
-  fqs.forEach(d => { const a = $(".fq-a", d); a.insertAdjacentHTML("afterbegin", '<div class="fq-road" aria-hidden="true"><img class="fq-truck" src="img/truck-side-sm.webp" alt=""></div>'); });
+  fqs.forEach(d => { const a = $(".fq-a", d); a.insertAdjacentHTML("afterbegin", '<div class="fq-road" aria-hidden="true"><img class="fq-truck" src="img/truck-side-sm-b.webp" alt=""></div>'); });
   function fqToggle(d, open) {
     const a = $(".fq-a", d), p = $("p", a), truck = $(".fq-truck", a), road = $(".fq-road", a);
     gsap.killTweensOf([a, p, truck]);
