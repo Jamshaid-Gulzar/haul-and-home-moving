@@ -902,3 +902,30 @@ body.inner :is(.ab-note,.ab-join):hover{box-shadow:0 30px 60px -28px rgb(20 35 5
 body.inner .si-card{background:var(--g-navy)!important}
 body.home :is(.dd-list,.dp-pop){border:1px solid #DCE2EA;box-shadow:0 20px 40px -20px rgb(20 35 59 / .35)}
 @media (max-width:640px){body.inner .cf-card{margin-right:0}}
+
+/* ===== CONTRAST FIXES (theme-wide) ===== */
+body.home{--coral:#F58B73;--g-brick:linear-gradient(135deg,#D64B2B 0%,#BD3C23 55%,#9A2F1B 100%)}
+/* 1. white text on every brick surface */
+body.home :is(.ab-y,.ab-stop-end,.ab-stop-end *,.phx-stamp,.phx-stamp *,.way-o,.way-o *,.svc-price,.svc-price *,.faq-faces span,.pgx,.pgx *,.f2-tag.r):not(.btn):not(.btn *){color:#fff!important;-webkit-text-fill-color:#fff}
+body.home .phx-stamp text{fill:#fff!important}
+body.home :is(.ab-stop-end,.way-o,.svc-price) :is(p,small,span:not(.ab-y)){color:rgb(255 255 255 / .88)!important;-webkit-text-fill-color:rgb(255 255 255 / .88)}
+body.home .ab-stop-end .ab-y{background:rgb(255 255 255 / .2)!important}
+body.home .ab-stop-end .btn{background:#fff!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+body.home .ab-stop-end .btn:hover{background:var(--ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+body.home :is(.ab-stop-end,.way-o,.svc-price,.phx-stamp) .btn{-webkit-text-fill-color:currentColor}
+/* 2. brick text on navy -> lighter coral */
+body.home :is(.sv-col .sv-price,.sv-col .sv-price *,.qs-price b,.qs-card .qs-price b,.ft3 h4,.st-n,.val-back,.ab-badge b,.si-card .svc-big,.si-card b,.oh-row.on span,.ab-stop:not(.ab-stop-end) .ab-y){color:var(--coral)!important;-webkit-text-fill-color:var(--coral)}
+body.home .qs-card .qs-price b,body.home .si-card b{background:none!important}
+body.home .ab-stop:not(.ab-stop-end) .ab-y{background:rgb(245 139 115 / .14)!important}
+/* small brick labels on light backgrounds -> deeper brick */
+
+body.home .cf-dd .dd-btn:not(.set){color:var(--muted)}
+body.home .cf-pref [aria-pressed="true"],body.home .hrs li.today span,body.home .hrs li.today b{color:var(--coral)!important}
+body.home .qs-label i{background:var(--ink)!important;color:#fff!important}
+body.home .map-pin b{color:#fff!important}
+body.home .faq .faq-faces span:not(:first-child):not(.x){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)}
+/* icons on navy (or brick) chips are white everywhere */
+body.home :is(.mega-ic,.sv-ic,.val-ic,.way-ic,.si-ck,.si-card-ic,.os-ic,.bxc-ic,.sc-ic,.qs-tile.on .qs-ic) svg,
+body.home :is(.mega-i:hover .mega-ic,.sc:hover .sc-ic) svg{stroke:#fff!important}
+body.home .way-ic svg path[d^="M6.6"]{fill:#fff!important;stroke:none!important}
+body.home .nav .mega-foot a{color:var(--coral)!important}
