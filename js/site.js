@@ -185,8 +185,16 @@ function buildHero() {
   return tl;
 }
 const heroTl = buildHero();
+// photos 2 and 3 wipe in from the right as the hero scrolls
+const hsS2 = $(".hs-slide.s2"), hsS3 = $(".hs-slide.s3");
+const clamp01 = v => Math.max(0, Math.min(1, v));
+function setPhotos(p) {
+  hsS2.style.setProperty("--r", clamp01((p - .28) / .14));
+  hsS3.style.setProperty("--r", clamp01((p - .70) / .14));
+}
 heroTl.eventCallback("onUpdate", () => {
   const p = heroState.p;
+  setPhotos(p);
   if (p < .4) setStage(0, p / .4); else if (p < .82) setStage(1, (p - .4) / .42); else setStage(2, Math.min(1, (p - .82) / .18));
 });
 heroTl.pause();
@@ -196,7 +204,15 @@ let heroST;
 const HERO_STOPS = [0, .14, .43, 1];
 function setupHeroPin() {
   // phones: no pinned scroll story, the hero is a normal first screen (first scene, scrolls away like any section)
-  if (mobile()) { heroTl.pause(0); return; }
+  if (mobile()) {
+    // phones: no pin; the three photos and headlines take turns on their own, on a loop
+    heroTl.pause(0);
+    if (!RM) {
+      const STOPS3 = [0, .6, 1]; let k = 0;
+      setInterval(() => { if (document.hidden) return; k = (k + 1) % 3; gsap.to(heroState, { p: STOPS3[k], duration: k ? 1.2 : .01, ease: "power2.inOut", onUpdate: () => heroTl.progress(heroState.p) }); }, 4200);
+    }
+    return;
+  }
   let dir = 1, gliding = false;
   heroST = ScrollTrigger.create({
     trigger: "#hero", start: "top top", end: () => "+=" + (mobile() ? 1.4 : 1.8) * innerHeight,
@@ -335,21 +351,19 @@ gsap.from(".qs-card", { y: 50, opacity: 0, duration: .9, ease: "power3.out", scr
 /* =========================================================
    4. MOVING DAY — the truck drives a road, stops light up
    ========================================================= */
+// four clear steps (time, title, line, photo number)
 const STOPS = [
-  ["7:45 AM", "Your crew lead calls", "A heads-up call with names, faces and the exact arrival time."],
-  ["8:00 AM", "Floors and doors covered", "Runners, door jamb pads and banister wrap go on before anything moves."],
-  ["9:00 AM", "Wrap, pad, label", "Every piece of furniture gets padded. Every box gets scanned into your inventory."],
-  ["11:30 AM", "Loaded and signed", "You walk the empty home with your crew lead and sign the inventory."],
-  ["12:15 PM", "On the road", "You get a live GPS link. Same truck, same crew, no warehouse stop."],
-  ["2:30 PM", "Placed room by room", "Boxes go to the right room. Beds and tables are rebuilt."],
-  ["4:00 PM", "Final walk-through", "Nothing left on the truck, nothing scratched. Then you pay, not before."]
+  ["7:45 AM", "Your crew lead calls", "Names, photos and the exact arrival time, the night before.", 1],
+  ["9:00 AM", "Wrapped and loaded", "Floors covered, furniture padded, every box labelled.", 3],
+  ["12:15 PM", "On the road", "Same truck, same crew. Follow it live on GPS.", 5],
+  ["4:00 PM", "Placed and checked", "Boxes in the right rooms, beds rebuilt. You pay after the walk-through.", 7]
 ];
-const HRS = [7.75, 8, 9, 11.5, 12.25, 14.5, 16];
+const HRS = [7.75, 9, 12.25, 16];
 const fmtTime = h => { const H = Math.floor(h), M = Math.round((h - H) * 60) % 60, ap = H >= 12 ? "PM" : "AM"; return `${((H + 11) % 12) + 1}:${String(M).padStart(2, "0")}<small>${ap}</small>`; };
 function setupDay() {
   const stage = $("#d2Stage"), marks = $("#d2Marks"), truck = $("#d2Truck"), asphalt = $("#d2Asphalt"), road = $(".d2-road");
-  const ALT = ["Crew lead in the cab calling ahead", "Floors and furniture protected", "A box being taped and labelled", "Movers loading the truck", "The truck on the highway", "Movers carrying boxes into the new home", "Keys handed over at the end"];
-  stage.insertAdjacentHTML("beforeend", STOPS.map(([t, h], i) => `<figure class="ph" data-i="${i}"><span class="ph-tape"></span><div class="ph-img"><img src="img/step-${i + 1}.jpg" alt="${ALT[i]}" width="1000" height="750" loading="lazy"></div><figcaption><b>0${i + 1}</b><span>${h}</span><i>${t}</i></figcaption></figure>`).join(""));
+  const ALT = ["Crew lead in the cab calling ahead", "A box being taped and labelled", "The truck on the highway", "Keys handed over at the end"];
+  stage.insertAdjacentHTML("beforeend", STOPS.map(([t, h], i) => `<figure class="ph" data-i="${i}"><div class="ph-img"><img src="img/step-${STOPS[i][3]}.jpg" alt="${ALT[i]}" width="1000" height="750" loading="lazy"></div></figure>`).join(""));
   marks.innerHTML = STOPS.map(([t], i) => `<div class="d2-mark" data-i="${i}"><i></i><b>${t}</b></div>`).join("");
   $("#d2Prog").innerHTML = STOPS.map(() => "<i></i>").join("");
   const cards = $$(".ph", stage), mk = $$(".d2-mark", marks), ticks = $$("#d2Prog i"), floor = $(".d2-floor", stage);
@@ -358,11 +372,11 @@ function setupDay() {
   const frontY = p => { const H = road.clientHeight; return H * (.9 - .8 * p); };
   const place = () => mk.forEach((m, i) => { m.style.top = frontY(i / N + .02) + "px"; });
   // a pile of photos: each step's photo lands on top, the last two stay visible underneath
-  const TILT = [-3, 2.4, -1.6, 2.8, -2.4, 1.8, -1.2];
+  const TILT = [-1.5, 1.2, -1, 1.4];
   const pose = (k, i) => {
     const d = i - k;
     if (d < 0) return { x: 160, y: 260, rotate: 14, scale: 1.04, opacity: 0, filter: "brightness(1)" };
-    if (d > 2) return { x: -d * 16, y: d * 10, rotate: TILT[k], scale: .9, opacity: 0, filter: "brightness(.9)" };
+    if (d > 1) return { x: -d * 16, y: d * 10, rotate: TILT[k], scale: .9, opacity: 0, filter: "brightness(.9)" };
     return { x: -d * 22, y: d * 12, rotate: TILT[k] - d * 1.5, scale: 1 - d * .035, opacity: 1, filter: `brightness(${1 - d * .06})` };
   };
   cards.forEach((c, k) => gsap.set(c, { ...pose(k, 0), zIndex: k + 1 }));
@@ -407,7 +421,7 @@ function setupDay() {
   }
   place(); progress(0);
   ScrollTrigger.create({
-    trigger: "#day", start: "top top", end: () => "+=" + innerHeight * 4.2, pin: ".d2-pin", scrub: .5, anticipatePin: 1,
+    trigger: "#day", start: "top top", end: () => "+=" + innerHeight * 2.6, pin: ".d2-pin", scrub: .5, anticipatePin: 1,
     onUpdate: st => progress(st.progress), onRefresh: st => { place(); progress(st.progress); }
   });
   // the box tilts a little toward the cursor
@@ -451,9 +465,8 @@ function setupFragile() {
   setPos(100);
   // scrolling wipes the photo from "before" to "packed"; the section holds still while it happens
   // phones: no pin (the text is taller than the screen); the photo wipes while it scrolls through view
-  const wipeST = mobile()
-    ? { trigger: cmp, start: "top 75%", end: "bottom 35%", scrub: .6 }
-    : { trigger: "#fragile", start: "top top", end: () => "+=" + innerHeight * 1.2, pin: true, scrub: .6, anticipatePin: 1 };
+  // no pin: the photo wipes from "before" to "packed" while it scrolls through view
+  const wipeST = { trigger: cmp, start: "top 75%", end: "bottom 40%", scrub: .6 };
   gsap.timeline({ scrollTrigger: wipeST })
     .to(st, { pos: 0, ease: "none", duration: 1, onUpdate: () => setPos(st.pos) });
   gsap.from(cmp, { clipPath: "inset(10% 10% 10% 10% round 24px)", opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: cmp, start: "top 80%", once: true } });
@@ -708,7 +721,6 @@ if (matchMedia("(pointer:fine)").matches) {
 /* ---------- generic reveals ---------- */
 $$(".ft2-cta, .ft2-grid > div").forEach(el =>
   gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
-gsap.from(".ft-word", { yPercent: 40, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".ft-word", start: "top 95%", once: true } });
 
 /* ---------- order matters: pins top to bottom ---------- */
 setupHeroPin();
@@ -773,12 +785,6 @@ $$(".city").forEach((g, i) => {
   p.setAttribute("class", "pulse"); p.style.animationDelay = (i * .35 % 2.4) + "s";
   g.insertBefore(p, c);
 });
-// footer wordmark: letters hop one after another on hover
-const ftw = $(".ft-word");
-if (ftw) {
-  ftw.innerHTML = [...ftw.textContent].map(ch => ch === " " ? " " : `<span class="ch">${ch === "&" ? "&amp;" : ch}</span>`).join("");
-  ftw.addEventListener("pointerenter", () => gsap.fromTo($$(".ch", ftw), { y: 0 }, { y: -18, duration: .22, stagger: .035, yoyo: true, repeat: 1, ease: "power2.out", overwrite: true }));
-}
 
 function intro() {
   const heroIn = () => { heroKenBurns(); gsap.from([".hero-kick", ".ll", ".zip", ".trust", ".hs-live", ".hs-steps li", ".hd"], { y: 30, opacity: 0, duration: 1, stagger: .07, ease: "power3.out", clearProps: "transform,opacity" }); };

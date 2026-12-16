@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=39">
-<link rel="stylesheet" href="css/pages.css?v=21">
+<link rel="stylesheet" href="css/pages.css?v=31">
 </head>
 <body>
 <div class="pgx" id="pgx" aria-hidden="true"><b>HAUL <i>&amp;</i> HOME</b></div>
@@ -97,13 +97,14 @@
       <g class="decal" style="mix-blend-mode:multiply">
         <g clip-path="url(#vanPanel)">
           <path d="M812 550L896 366H922L838 550ZM860 550L944 366H962L878 550Z" fill="#FFC21A"/>
-          <text x="1200" y="444" fill="#12161B" style="font:900 44px Archivo,sans-serif;font-stretch:112%;letter-spacing:-1px">HAUL &amp;</text>
-          <text x="1200" y="494" fill="#12161B" style="font:900 44px Archivo,sans-serif;font-stretch:112%;letter-spacing:-1px">HOME</text>
+          <text x="1200" y="444" fill="#12161B" style="font:800 50px 'Barlow Condensed',sans-serif;letter-spacing:0">HAUL &amp;</text>
+          <text x="1200" y="494" fill="#12161B" style="font:800 50px 'Barlow Condensed',sans-serif;letter-spacing:0">HOME</text>
           <rect x="1201" y="507" width="232" height="7" fill="#FFC21A"/>
-          <text x="1201" y="534" fill="#12161B" style="font:700 13.5px Figtree,sans-serif;letter-spacing:3px">MOVING CO. · DENVER</text>
+          <text x="1201" y="534" fill="#12161B" style="font:600 14px Barlow,sans-serif;letter-spacing:3px">MOVING CO. · DENVER</text>
         </g>
       </g></svg></div></div>
-    <canvas class="h3d" id="h3d"></canvas>
+    <div class="hs-slide s2"><div class="kb"><img src="img/hero-2.jpg" alt="" width="1920" height="1280" decoding="async"></div></div>
+    <div class="hs-slide s3"><div class="kb"><img src="img/hero-3.jpg" alt="" width="1920" height="1280" decoding="async"></div></div>
     <div class="hs-shade"></div>
   </div>
   <div class="hero-in">
@@ -254,9 +255,9 @@
       </div>
       <div class="d2-body">
         <div class="d2-info">
-          <p class="d2-step"><b id="d2N">01</b><span>/ 07</span><i id="d2T">7:45 AM</i></p>
+          <p class="d2-step"><b id="d2N">01</b><span>/ 04</span><i id="d2T">7:45 AM</i></p>
           <h3 class="d2-title" id="d2Title">Your crew lead calls</h3>
-          <p class="d2-desc" id="d2Desc">A heads-up call with names, faces and the exact arrival time.</p>
+          <p class="d2-desc" id="d2Desc">Names, photos and the exact arrival time, the night before.</p>
           <div class="d2-prog" id="d2Prog"></div>
           <a href="#book" data-go class="btn btn-o">Book your moving day</a>
         </div>
@@ -272,11 +273,11 @@
     <div class="f2-txt">
       <p class="kick"><span class="dot"></span>Protection</p>
       <h2 class="h2 hx">We pack it like <em>it's ours.</em></h2>
-      <p class="sub">Scroll to see the difference. Every fragile piece is wrapped by hand, crated if it needs it, and covered at full value.</p>
+      <p class="sub">Every fragile piece is wrapped by hand, crated if it needs it, and covered at full value.</p>
       <ul class="f2-list">
-        <li><b>Hand-wrapped</b> glass, art and TVs in bubble wrap and foam corners</li>
-        <li><b>Custom wooden crates</b> for marble, mirrors and fine art</li>
-        <li><b>Floors and door frames</b> covered before anything moves</li>
+        <li>Glass, art and TVs wrapped by hand</li>
+        <li>Wooden crates for marble and mirrors</li>
+        <li>Floors and doors covered first</li>
       </ul>
       <div class="f2-cta">
         <a href="#book" data-go class="btn btn-o">Protect my move</a>
@@ -344,11 +345,11 @@
     <div class="qs-grid">
       <div class="qs-steps">
         <div class="qs-step">
-          <p class="qs-label"><i>1</i>How big is your home?</p>
+          <p class="qs-label"><i>1</i>Home size</p>
           <div class="qs-tiles" role="radiogroup" aria-label="Home size"><button type="button" class="qs-tile" data-size="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 9l8-5 8 5M10 20v-5h4v5"/></svg><b>Studio</b><small>≈ 15 boxes</small></button><button type="button" class="qs-tile" data-size="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M8 20v-5h8v5"/></svg><b>1 bedroom</b><small>≈ 25 boxes</small></button><button type="button" class="qs-tile on" data-size="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l7-6 7 6M9 20V14"/><path d="M14 9l4-3 4 3v11H2v-9"/></svg><b>2 bedrooms</b><small>≈ 40 boxes</small></button><button type="button" class="qs-tile" data-size="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V10l6-5 6 5v10M14 20V8l4-3 4 3v12M2 20h20"/><path d="M6 20v-4h4v4"/></svg><b>3 bedrooms</b><small>≈ 60 boxes</small></button><button type="button" class="qs-tile" data-size="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V9l10-6 10 6v11z"/><path d="M6 20v-6h4v6M14 13h4v3h-4z"/></svg><b>4+ bedrooms</b><small>≈ 85 boxes</small></button><button type="button" class="qs-tile" data-size="office"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M11 21v-3h2v3"/></svg><b>Office</b><small>up to 20 desks</small></button></div>
         </div>
         <div class="qs-step">
-          <p class="qs-label"><i>2</i>How far are you moving?</p>
+          <p class="qs-label"><i>2</i>Distance</p>
           <div class="qt-mode qs-mode" role="radiogroup" aria-label="Move type">
             <button class="on" data-mode="local" role="radio" aria-checked="true"><b>Local</b><small>Within the Denver metro</small></button>
             <button data-mode="long" role="radio" aria-checked="false"><b>Long distance</b><small>100+ miles, any state</small></button>
@@ -359,7 +360,7 @@
           </div>
         </div>
         <div class="qs-step">
-          <p class="qs-label"><i>3</i>Anything extra?</p>
+          <p class="qs-label"><i>3</i>Extras</p>
           <div class="qs-extras">
             <label><input type="checkbox" value="Packing"><span><b>Full packing</b><small>We pack every room</small></span></label>
             <label><input type="checkbox" value="Storage"><span><b>Storage</b><small>1st month free</small></span></label>
@@ -522,36 +523,26 @@
 </div>
 
 
-<footer class="ft2">
+<footer class="ft2 ft3">
   <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
   <div class="wrap">
-    <div class="ft2-cta">
-      <div>
-        <p class="ft2-k">Moving soon?</p>
-        <h3>Ready when you are. <span>Let's get you home.</span></h3>
-      </div>
-      <div class="ft2-cta-b">
-        <a href="#book" data-go class="btn btn-dark">Book my move</a>
-        <a href="tel:+17205550186" class="ft2-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>(720) 555-0186</a>
-      </div>
-    </div>
-    <div class="ft2-grid">
-      <div class="ft2-brand">
+    <div class="ft2-grid ft3-grid">
+      <div class="ft3-lead">
         <a href="#top" data-go="" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FFC21A"/><path d="M9 20.5L20 11l11 9.5V31H9z" fill="#12161B"/><rect x="17" y="23" width="6" height="8" rx="1" fill="#FFC21A"/></svg><span><b>Haul &amp; Home</b><i>Moving Co. · Denver</i></span></a>
-        <p>One crew packs, drives and unpacks your move. Fixed prices, live GPS, and full-value protection on every job.</p>
-        <div class="ft2-live"><i></i><span><b>3 trucks</b> on the road right now</span></div>
-        <div class="ft2-badges"><span><b>4.9</b> Google</span><span><b>5.0</b> Yelp</span><span><b>A+</b> BBB</span></div>
+        <h3>Moving soon? <span>Let's get you home.</span></h3>
+        <div class="ft3-btns">
+          <a href="#book" data-go class="btn btn-o">Book my move</a>
+          <a href="tel:+17205550186" class="ft3-tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>(720) 555-0186</a>
+        </div>
+        <p class="ft3-info"><span class="ft2-open"><i></i>Open daily 7am–8pm</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">3300 Brighton Blvd, Denver</a><a href="mailto:hello@haulandhome.com">hello@haulandhome.com</a></p>
       </div>
-      <div class="ft2-col"><h4>Services</h4><a href="service-local.html">Local moves</a><a href="service-long.html">Long distance</a><a href="service-packing.html">Full packing</a><a href="service-storage.html">Storage</a><a href="service-office.html">Office moves</a><a href="service-specialty.html">Piano &amp; specialty</a></div>
-      <div class="ft2-col"><h4>Company</h4><a href="#top" data-go="">Home</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>
-      <div class="ft2-col ft2-contact"><h4>Visit &amp; talk</h4>
-        <a href="tel:+17205550186">(720) 555-0186</a><a href="mailto:hello@haulandhome.com">hello@haulandhome.com</a>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">3300 Brighton Blvd<br>Denver, CO 80216</a><span class="ft2-open"><i></i>Open daily 7am–8pm</span></div>
+      <div class="ft3-links">
+        <nav aria-label="Services"><h4>Services</h4><a href="service-local.html">Local moves</a><a href="service-long.html">Long distance</a><a href="service-packing.html">Full packing</a><a href="service-storage.html">Storage</a><a href="service-office.html">Office moves</a><a href="service-specialty.html">Piano & specialty</a></nav>
+        <nav aria-label="Company"><h4>Company</h4><a href="#top" data-go="">Home</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
+      </div>
     </div>
-    <div class="ft-word" aria-hidden="true">HAUL&nbsp;&amp;&nbsp;HOME</div>
-    <div class="ft2-bot">
+    <div class="ft2-bot ft3-bot">
       <span>© 2026 Haul &amp; Home Moving Co.</span>
-      <span>USDOT 3984125 · MC 1209874 · Licensed &amp; insured</span>
       <a href="#top" data-go="" class="ft2-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </div>
@@ -566,8 +557,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/site.js?v=44"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script type="module" src="js/hero3d.js?v=9"></script>
+<script src="js/site.js?v=48"></script>
+
 </body>
 </html>

@@ -300,12 +300,6 @@ if (matchMedia("(pointer:fine)").matches) {
 }
 $$(".ft2-cta, .ft2-grid > div").forEach(el =>
   gsap.from(el, { y: 30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
-gsap.from(".ft-word", { yPercent: 40, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".ft-word", start: "top 95%", once: true } });
-const ftw = $(".ft-word");
-if (ftw) {
-  ftw.innerHTML = [...ftw.textContent].map(ch => ch === " " ? " " : `<span class="ch">${ch === "&" ? "&amp;" : ch}</span>`).join("");
-  ftw.addEventListener("pointerenter", () => gsap.fromTo($$(".ch", ftw), { y: 0 }, { y: -18, duration: .22, stagger: .035, yoyo: true, repeat: 1, ease: "power2.out", overwrite: true }));
-}
 
 /* ---------- magnetic buttons + generic tilt ---------- */
 const tilt = (el, max, lift = 0) => {

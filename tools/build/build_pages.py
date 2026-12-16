@@ -79,36 +79,30 @@ def footer(page):
     team = '#team' if page == "about" else 'about.html#team'
     mbar = ('<a href="#quote" data-go class="btn btn-o">Get my price</a>' if page == "home"
             else '<a href="#book" class="btn btn-o">Book a move</a>')
-    return f'''<footer class="ft2">
+    home_a = '<a href="#top" data-go="">Home</a>' if page == "home" else '<a href="index.html">Home</a>'
+    contact_a = '<a href="#write">Contact</a>' if page == "contact" else '<a href="contact.html">Contact</a>'
+    logo_href = '#top" data-go="' if page == "home" else "index.html"
+    svcs = "".join(f'<a href="{v["file"]}">{v["name"]}</a>' for v in SERVICES)
+    return f'''<footer class="ft2 ft3">
   <div class="ft2-road" aria-hidden="true"><div class="ft2-truck"><img src="img/pl-truck.webp" alt="" width="1222" height="471"><img class="ft2-wheel rear" src="img/pl-wheel-rear.webp" alt=""><img class="ft2-wheel front" src="img/pl-wheel-front.webp" alt=""><span>HAUL <i>&amp;</i> HOME</span></div></div>
   <div class="wrap">
-    <div class="ft2-cta">
-      <div>
-        <p class="ft2-k">Moving soon?</p>
-        <h3>Ready when you are. <span>Let's get you home.</span></h3>
+    <div class="ft2-grid ft3-grid">
+      <div class="ft3-lead">
+        <a href="{logo_href}" class="logo">{LOGO_SVG}<span><b>Haul &amp; Home</b><i>Moving Co. · Denver</i></span></a>
+        <h3>Moving soon? <span>Let's get you home.</span></h3>
+        <div class="ft3-btns">
+          <a href="#book" data-go class="btn btn-o">Book my move</a>
+          <a href="tel:+17205550186" class="ft3-tel">{PHONE_SVG}(720) 555-0186</a>
+        </div>
+        <p class="ft3-info"><span class="ft2-open"><i></i>Open daily 7am–8pm</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">3300 Brighton Blvd, Denver</a><a href="mailto:hello@haulandhome.com">hello@haulandhome.com</a></p>
       </div>
-      <div class="ft2-cta-b">
-        <a href="#book" data-go class="btn btn-dark">Book my move</a>
-        <a href="tel:+17205550186" class="ft2-call">{PHONE_SVG}(720) 555-0186</a>
+      <div class="ft3-links">
+        <nav aria-label="Services"><h4>Services</h4>{svcs}</nav>
+        <nav aria-label="Company"><h4>Company</h4>{home_a}<a href="about.html">About us</a>{contact_a}</nav>
       </div>
     </div>
-    <div class="ft2-grid">
-      <div class="ft2-brand">
-        <a href="{top if page == "home" else "index.html"}" class="logo">{LOGO_SVG}<span><b>Haul &amp; Home</b><i>Moving Co. · Denver</i></span></a>
-        <p>One crew packs, drives and unpacks your move. Fixed prices, live GPS, and full-value protection on every job.</p>
-        <div class="ft2-live"><i></i><span><b>3 trucks</b> on the road right now</span></div>
-        <div class="ft2-badges"><span><b>4.9</b> Google</span><span><b>5.0</b> Yelp</span><span><b>A+</b> BBB</span></div>
-      </div>
-      <div class="ft2-col"><h4>Services</h4><a href="{svc("local")}">Local moves</a><a href="{svc("long")}">Long distance</a><a href="{svc("packing")}">Full packing</a><a href="{svc("storage")}">Storage</a><a href="{svc("office")}">Office moves</a><a href="{svc("specialty")}">Piano &amp; specialty</a></div>
-      <div class="ft2-col"><h4>Company</h4>{'<a href="#top" data-go="">Home</a>' if page == "home" else '<a href="index.html">Home</a>'}<a href="about.html">About us</a>{'<a href="#write">Contact</a>' if page == "contact" else '<a href="contact.html">Contact</a>'}</div>
-      <div class="ft2-col ft2-contact"><h4>Visit &amp; talk</h4>
-        <a href="tel:+17205550186">(720) 555-0186</a><a href="mailto:hello@haulandhome.com">hello@haulandhome.com</a>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">3300 Brighton Blvd<br>Denver, CO 80216</a><span class="ft2-open"><i></i>Open daily 7am–8pm</span></div>
-    </div>
-    <div class="ft-word" aria-hidden="true">HAUL&nbsp;&amp;&nbsp;HOME</div>
-    <div class="ft2-bot">
+    <div class="ft2-bot ft3-bot">
       <span>© 2026 Haul &amp; Home Moving Co.</span>
-      <span>USDOT 3984125 · MC 1209874 · Licensed &amp; insured</span>
       <a href="{top}" class="ft2-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </div>
@@ -128,14 +122,14 @@ PGX = '<div class="pgx" id="pgx" aria-hidden="true"><b>HAUL <i>&amp;</i> HOME</b
 def cut(s, start, end):
     a = s.index(start); b = s.index(end, a)
     return a, b
-booking = idx[idx.index("<!-- ============ BOOKING POPUP"):idx.index("<footer class=\"ft2\">")].rstrip() + "\n"
+booking = idx[idx.index("<!-- ============ BOOKING POPUP"):idx.index("<footer class=\"ft2")].rstrip() + "\n"
 head_links = idx[idx.index("<link rel=\"icon\""):idx.index("<link rel=\"stylesheet\"")]
 
 # ---- update index.html itself ----
 a, _ = cut(idx, "<!-- ============ HEADER", "<main")
 b = idx.index("<main")
 idx = idx[:a] + header("home") + "\n" + idx[b:]
-a = idx.index("<footer class=\"ft2\">"); b = idx.index("<div class=\"toast\" id=\"toast\" role=\"status\"></div>") + len("<div class=\"toast\" id=\"toast\" role=\"status\"></div>\n")
+a = idx.index("<footer class=\"ft2"); b = idx.index("<div class=\"toast\" id=\"toast\" role=\"status\"></div>") + len("<div class=\"toast\" id=\"toast\" role=\"status\"></div>\n")
 idx = idx[:a] + footer("home") + idx[b:]
 if 'id="pgx"' not in idx:
     idx = idx.replace("<body>\n", "<body>\n" + PGX, 1)
