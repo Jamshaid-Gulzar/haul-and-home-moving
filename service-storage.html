@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/palette.css?v=1">
 <link rel="stylesheet" href="css/site.css?v=39">
-<link rel="stylesheet" href="css/pages.css?v=56">
+<link rel="stylesheet" href="css/pages.css?v=60">
 </head>
 <body class="inner home" data-page="service">
 <div class="pgx" id="pgx" aria-hidden="true"><b>HAUL <i>&amp;</i> HOME</b></div>
@@ -56,12 +56,16 @@
 </header>
 
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="index.html#services" class="mnav-svc on">Services</a><div class="mnav-sub"><a href="service-local.html">Local moves</a><a href="service-long.html">Long distance</a><a href="service-packing.html">Full packing</a><a href="service-storage.html" class="on" aria-current="page">Storage</a><a href="service-office.html">Office moves</a><a href="service-specialty.html">Piano & specialty</a></div>
-  <a href="contact.html">Contact</a>
-  <a href="#book" data-go class="btn btn-o">Free Quote</a>
-  <a href="tel:+17205550186" class="mnav-tel">Call Us</a>
+  <nav class="mnav-list" aria-label="Mobile">
+  <a class="mnav-row" href="index.html">Home<svg class="mnav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <a class="mnav-row" href="about.html">About<svg class="mnav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <button type="button" class="mnav-row mnav-acc on" aria-expanded="false" aria-controls="mnavSub">Services<svg class="mnav-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="mnav-sub" id="mnavSub" hidden><a class="mnav-si" href="service-local.html"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="mnav-sn">Local moves</span><em>From $129/hr</em></a><a class="mnav-si" href="service-long.html"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10v3M12 16v3"/></svg></span><span class="mnav-sn">Long distance</span><em>From $1,890</em></a><a class="mnav-si" href="service-packing.html"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="6"/><circle cx="10" cy="11" r="2.2"/><path d="M16 11h5v4"/></svg></span><span class="mnav-sn">Full packing</span><em>$45/hr per packer</em></a><a class="mnav-si" href="service-storage.html" class="on" aria-current="page"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6M8 17h8"/></svg></span><span class="mnav-sn">Storage</span><em>$89/month</em></a><a class="mnav-si" href="service-office.html"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span><span class="mnav-sn">Office moves</span><em>Custom quote</em></a><a class="mnav-si" href="service-specialty.html"><span class="mnav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 12h18M7 12v7M11 12v7M15 12v7M8 12V9M12 12V9M16 12V9"/></svg></span><span class="mnav-sn">Piano & specialty</span><em>From $295</em></a></div>
+  <a class="mnav-row" href="contact.html">Contact<svg class="mnav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav>
+  <div class="mnav-foot">
+    <div class="mnav-btns"><a href="#book" data-go class="btn btn-o">Free Quote</a><a href="tel:+17205550186" class="btn btn-line">Call Us</a></div>
+    <p class="mnav-info"><i></i>Open daily 7am–8pm · <a href="tel:+17205550186">(720) 555-0186</a></p>
+  </div>
 </div>
 
 <main id="top">
@@ -278,6 +282,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/page.js?v=13"></script>
+<script src="js/page.js?v=15"></script>
 </body>
 </html>

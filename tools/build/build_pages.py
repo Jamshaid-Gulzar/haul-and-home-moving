@@ -19,8 +19,14 @@ def nav_items(page, mobile=False):
     on = lambda key: ' class="on" aria-current="page"' if key == page else ""
     svc_on = page.startswith("svc-")
     if mobile:
-        subs = "".join(f'<a href="{v["file"]}"{on("svc-" + v["slug"])}>{v["name"]}</a>' for v in SERVICES)
-        svc = f'<a href="{H(page, "services")}" class="mnav-svc{" on" if svc_on else ""}">Services</a><div class="mnav-sub">{subs}</div>'
+        CHEV = '<svg class="mnav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+        subs = "".join(f'<a class="mnav-si" href="{v["file"]}"{on("svc-" + v["slug"])}><span class="mnav-ic">{ico(v["slug"])}</span><span class="mnav-sn">{v["name"]}</span><em>{v["menu"]}</em></a>' for v in SERVICES)
+        svc = (f'<button type="button" class="mnav-row mnav-acc{" on" if svc_on else ""}" aria-expanded="false" aria-controls="mnavSub">Services'
+               f'<svg class="mnav-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'
+               f'<div class="mnav-sub" id="mnavSub" hidden>{subs}</div>')
+        home = f'<a class="mnav-row" href="#top" data-go=""{on("home")}>Home{CHEV}</a>' if page == "home" else f'<a class="mnav-row" href="index.html">Home{CHEV}</a>'
+        return [home, f'<a class="mnav-row" href="about.html"{on("about")}>About{CHEV}</a>', svc,
+                f'<a class="mnav-row" href="contact.html"{on("contact")}>Contact{CHEV}</a>']
     else:
         items = "".join(f'''<a class="mega-i" href="{v["file"]}"{on("svc-" + v["slug"])}><span class="mega-ic">{ico(v["slug"])}</span><span><b>{v["name"]}</b><small>{v["short"]}</small></span><em>{v["menu"]}</em></a>''' for v in SERVICES)
         svc = f'''<div class="nav-dd">
@@ -67,9 +73,13 @@ def header(page):
 </header>
 
 <div class="mnav" id="mnav" aria-hidden="true">
+  <nav class="mnav-list" aria-label="Mobile">
   {mnav}
-  <a href="#book" data-go class="btn btn-o">Free Quote</a>
-  <a href="tel:+17205550186" class="mnav-tel">Call Us</a>
+  </nav>
+  <div class="mnav-foot">
+    <div class="mnav-btns"><a href="#book" data-go class="btn btn-o">Free Quote</a><a href="tel:+17205550186" class="btn btn-line">Call Us</a></div>
+    <p class="mnav-info"><i></i>Open daily 7am–8pm · <a href="tel:+17205550186">(720) 555-0186</a></p>
+  </div>
 </div>
 '''
 

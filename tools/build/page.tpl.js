@@ -76,12 +76,19 @@ addEventListener("scroll", () => {
   lastY = y;
 }, { passive: true });
 mbar.classList.add("hide");
+const mAcc = $(".mnav-acc"), mSub = $("#mnavSub");
+mAcc?.addEventListener("click", () => {
+  const open = mAcc.getAttribute("aria-expanded") !== "true";
+  mAcc.setAttribute("aria-expanded", open); mSub.hidden = false;
+  if (open) gsap.fromTo(mSub, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: .45, ease: "power3.out", clearProps: "height" });
+  else gsap.to(mSub, { height: 0, opacity: 0, duration: .3, ease: "power2.in", onComplete: () => { mSub.hidden = true; gsap.set(mSub, { clearProps: "height,opacity" }); } });
+});
 function closeMenu() { mnav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); mnav.setAttribute("aria-hidden", "true"); if (!bkOpen) { document.body.classList.remove("locked"); lenis?.start(); } }
 burger.addEventListener("click", () => {
   if (mnav.classList.contains("open")) return closeMenu();
-  mnav.classList.add("open"); burger.setAttribute("aria-expanded", "true"); mnav.setAttribute("aria-hidden", "false");
+  hd.classList.remove("hide"); mnav.classList.add("open"); burger.setAttribute("aria-expanded", "true"); mnav.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked"); lenis?.stop();
-  gsap.from($$("a", mnav), { y: 30, opacity: 0, stagger: .05, duration: .5, delay: .15, ease: "power3.out" });
+  gsap.from($$(".mnav-row, .mnav-foot", mnav), { y: 24, opacity: 0, stagger: .05, duration: .5, delay: .15, ease: "power3.out", clearProps: "transform,opacity" });
 });
 addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
