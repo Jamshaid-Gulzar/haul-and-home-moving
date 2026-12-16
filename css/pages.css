@@ -502,3 +502,19 @@ body[data-page="service"] .phx .h1{font-size:clamp(40px,4.7vw,72px)}
   .cfs-txt .kick{justify-content:center}
   .cfs-btns{flex-direction:column;align-items:center}
 }
+
+/* ============ DECLUTTER (client: "too crowded") ============ */
+/* header: one clean bar, no info strip above it */
+.tb{display:none!important}
+.phx{padding-top:calc(var(--hd) + 80px)}
+/* hero: headline, one line, the ZIP form and the step bar; the stat row and live chip are gone */
+.hero .trust,.hs-live{display:none!important}
+/* services: no giant background word, cards show name + price + link only */
+.sv-big{display:none!important}
+.sv-col .sv-d{display:none}
+.sv-col .sv-price{margin-bottom:14px}
+/* moving day: one clock, no odometer, no per-step time chip, no labels on the road */
+.day-odo,#d2T,.d2-mark b{display:none!important}
+/* protection: the photo and three points are enough; the stat cards and licence badge are gone */
+.f2-stats,.f2-badge{display:none!important}
+.frg2{padding-bottom:clamp(90px,10vw,140px)}
