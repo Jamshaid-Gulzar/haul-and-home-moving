@@ -960,3 +960,5 @@ body.home .bkm-x{color:#fff!important}body.home .bkm-x:hover{background:var(--g-
 .qs-card .qs-bk-row .btn,.qs-card .qs-bk-row label{grid-area:auto!important;width:auto}
 @media (max-width:760px){.qs-bk-done{display:grid;grid-template-columns:46px 1fr;align-items:start}.qs-bk-done .qs-bk-again{grid-column:1/-1;justify-self:start}}
 @media (max-width:900px){body.home footer.ft2{padding-bottom:22px!important}body.home .ft3-bot{padding-bottom:0!important}}
+@media (max-width:640px){body.inner :is(.si,.stp,.sfq,.os){padding-top:56px!important;padding-bottom:56px!important}}
+@media (max-width:640px){body.home :is(.day3,.frg2,.crew,.rv,.qt2,.faq,.ab-story,.ab-road,.ab-vals,.ab-team,.ways,.cx){padding-top:60px!important;padding-bottom:60px!important}}
