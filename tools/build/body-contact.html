@@ -1,0 +1,130 @@
+<main id="top">
+
+<!-- ============ PAGE HERO ============ -->
+<section class="phx phx-short">
+  <div class="wrap phx-grid">
+    <div class="phx-txt">
+      <nav class="crumb" aria-label="Breadcrumb" data-in><a href="index.html">Home</a><span aria-hidden="true">/</span><b>Contact</b></nav>
+      <h1 class="h1 hx">Talk to a <em>real person.</em></h1>
+      <p class="lead" data-in>No call centre and no bots. Your call goes to our Denver office, and the person who answers can actually book your move.</p>
+      <p class="live" data-open data-in><i></i><b>Open now</b><span>until 8pm</span></p>
+      <div class="phx-ctas" data-in>
+        <a class="btn btn-o" href="tel:+17205550186">Call (720) 555-0186</a>
+        <a class="btn btn-ghost" href="#write">Send a note</a>
+      </div>
+    </div>
+    <figure class="phx-fig px" data-in>
+      <img src="img/contact-hero.jpg" alt="Our dispatcher answering a call in the Denver office" width="1120" height="895">
+      <span class="phx-stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#stc">REAL PEOPLE · REAL ANSWERS · DENVER ·</textPath></text></svg><b>15</b><small>min reply</small></span>
+      <figcaption><i></i>Dispatch · answering calls now</figcaption>
+    </figure>
+  </div>
+  <div class="phx-word" aria-hidden="true">SAY&nbsp;HELLO&nbsp;·&nbsp;SAY&nbsp;HELLO&nbsp;·&nbsp;SAY&nbsp;HELLO</div>
+</section>
+
+<!-- ============ WAYS TO REACH US ============ -->
+<section class="ways">
+  <div class="wrap ways-grid">
+    <a class="way" href="tel:+17205550186" data-rv data-tilt="6">
+      <span class="way-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span>
+      <small>Call</small><b>(720) 555-0186</b><span>Fastest. Prices and dates on the spot.</span><em>Call now <i aria-hidden="true">→</i></em>
+    </a>
+    <a class="way" href="sms:+17205550186" data-rv data-tilt="6">
+      <span class="way-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <small>Text</small><b>(720) 555-0186</b><span>Send photos of big items for a sharper quote.</span><em>Send a text <i aria-hidden="true">→</i></em>
+    </a>
+    <a class="way" href="mailto:hello@haulandhome.com" data-rv data-tilt="6">
+      <span class="way-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <small>Email</small><b>hello@haulandhome.com</b><span>Office moves and paperwork. Reply same day.</span><em>Write an email <i aria-hidden="true">→</i></em>
+    </a>
+    <a class="way way-o" href="#book" data-rv data-tilt="6">
+      <span class="way-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <small>Book</small><b>Pick your date</b><span>Two minutes, then we call to confirm the price.</span><em>Book my move <i aria-hidden="true">→</i></em>
+    </a>
+  </div>
+</section>
+
+<!-- ============ NOTE + VISIT ============ -->
+<section class="cx" id="write">
+  <div class="wrap cx-grid">
+    <div class="cf-card" data-rv>
+      <form class="cf" id="cf" novalidate>
+        <div class="cf-fields">
+          <p class="kick"><span class="dot"></span>Send a note</p>
+          <h2 class="h2 hx">Ask us <em>anything.</em></h2>
+          <div class="cf-row">
+            <label class="cf-f"><span>Your name</span><input id="cName" name="name" autocomplete="name" placeholder="Jamie Rivera" required></label>
+            <label class="cf-f"><span>Phone or email</span><input id="cReach" name="reach" autocomplete="email" placeholder="jamie@email.com" required></label>
+          </div>
+          <div class="cf-f cf-dd">
+            <span id="tLbl">Topic</span>
+            <button type="button" class="dd-btn" id="tBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tLbl tTxt"><b id="tTxt">Choose a topic</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="dd-list" id="tList" role="listbox" aria-labelledby="tLbl" hidden></ul>
+            <select id="cTopic" name="topic" class="dd-native" tabindex="-1" aria-hidden="true"></select>
+          </div>
+          <label class="cf-f"><span>Message</span><textarea id="cMsg" name="message" rows="4" placeholder="Moving a 2-bedroom from Highland to Golden on March 14…" required></textarea></label>
+          <div class="cf-foot">
+            <div class="cf-pref" role="group" aria-label="How should we reply?">
+              <small>Reply by</small>
+              <button type="button" aria-pressed="true">Call</button><button type="button" aria-pressed="false">Text</button><button type="button" aria-pressed="false">Email</button>
+            </div>
+            <button class="btn btn-o" type="submit">Send my note</button>
+          </div>
+          <p class="lbl-err" id="cErr" role="alert"></p>
+        </div>
+        <div class="cf-sent" id="cfSent" hidden>
+          <div class="cfs-box" aria-hidden="true">
+            <img class="cfs-open" src="img/box-open.webp" alt="" width="560" height="460" loading="lazy">
+            <img class="cfs-closed" src="img/box-closed.webp" alt="" width="560" height="460" loading="lazy">
+            <span class="cfs-env"></span>
+            <span class="cfs-stamp">RECEIVED</span>
+          </div>
+          <div class="cfs-txt">
+            <p class="kick"><span class="dot"></span>Note received</p>
+            <h3>Thanks, <span id="cfWho">friend</span>. It's in our hands.</h3>
+            <p>Expect <b id="cfHow">a call</b> from our Denver office within 15 minutes during opening hours.</p>
+            <div class="cfs-btns"><a class="btn btn-dark" href="#book">Book my move now</a><button type="button" class="lnk" id="cfAgain">Send another note</button></div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="visit">
+      <div class="map" data-rv>
+        <svg class="map-svg" viewBox="0 0 600 420" aria-hidden="true">
+          <rect width="600" height="420" fill="#1A2027"/>
+          <path d="M0 300 C120 280 200 330 320 300 S520 250 600 270" stroke="#26303A" stroke-width="34" fill="none"/>
+          <g stroke="#2A333D" stroke-width="10" fill="none"><path d="M0 90h600M0 180h600M0 380h600M90 0v420M210 0v420M400 0v420M510 0v420"/></g>
+          <g stroke="#323C47" stroke-width="4" fill="none"><path d="M0 45h600M0 135h600M0 225h600M150 0v420M300 0v420M460 0v420M560 0v420"/></g>
+          <path class="map-route" d="M40 400 C100 330 120 260 210 225 S330 150 360 128" stroke="#FFC21A" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+          <path d="M0 60 L600 210" stroke="#3B4652" stroke-width="16" fill="none"/>
+          <text x="420" y="246" fill="#6B7682" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2">I-70</text>
+          <text x="40" y="160" fill="#6B7682" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">RINO</text>
+          <text x="230" y="350" fill="#6B7682" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">DOWNTOWN</text>
+        </svg>
+        <span class="map-pin" style="left:60%;top:30.5%"><i></i><b>H&amp;H</b></span>
+        <div class="map-card">
+          <small>Office &amp; warehouse</small>
+          <b>3300 Brighton Blvd<br>Denver, CO 80216</b>
+          <span>Free parking · Loading dock at the back</span>
+          <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=3300+Brighton+Blvd+Denver+CO+80216" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="hrs-card" data-rv>
+        <div class="hrs-head"><h3>Opening hours</h3><p class="live" data-open><i></i><b>Open now</b><span>until 8pm</span></p></div>
+        <ul class="hrs">
+          <li data-d="1"><span>Monday</span><b>7am – 8pm</b></li>
+          <li data-d="2"><span>Tuesday</span><b>7am – 8pm</b></li>
+          <li data-d="3"><span>Wednesday</span><b>7am – 8pm</b></li>
+          <li data-d="4"><span>Thursday</span><b>7am – 8pm</b></li>
+          <li data-d="5"><span>Friday</span><b>7am – 8pm</b></li>
+          <li data-d="6"><span>Saturday</span><b>7am – 8pm</b></li>
+          <li data-d="0"><span>Sunday</span><b>By appointment</b></li>
+        </ul>
+        <a class="lnk" href="index.html#faq">Quick answers in the FAQ <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
